@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">ERP and Operations Transformation project visual</title>
+  <desc id="desc">Temporary abstract project visual, not a screenshot.</desc>
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#cdaa60" stroke-opacity=".09"/></pattern>
+    <linearGradient id="line" x1="0" x2="1"><stop stop-color="#cdaa60" stop-opacity=".15"/><stop offset=".5" stop-color="#e9d8b3"/><stop offset="1" stop-color="#cdaa60" stop-opacity=".15"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#cdaa60" stop-opacity=".18"/><stop offset="1" stop-color="#cdaa60" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="#0a1b35"/><rect width="1200" height="750" fill="url(#grid)"/>
+  <circle cx="960" cy="120" r="300" fill="url(#glow)"/>
+  <g fill="none" stroke="#cdaa60" stroke-opacity=".22"><circle cx="960" cy="120" r="150"/><circle cx="960" cy="120" r="210"/><circle cx="960" cy="120" r="270"/></g>
+  <g font-family="Arial, sans-serif">
+    <text x="70" y="82" fill="#cdaa60" font-size="16" letter-spacing="5">PROFESSIONAL EXPERIENCE PROJECT</text>
+    <text x="70" y="145" fill="#fff" font-family="Georgia, serif" font-size="54">ERP &amp; Operations</text>
+    <text x="70" y="204" fill="#fff" font-family="Georgia, serif" font-size="54">Transformation</text>
+    <g stroke="url(#line)" stroke-width="2" fill="none">
+      <path d="M210 350L400 290L610 335L820 275L1010 330L820 520L610 565L400 510Z"/>
+      <path d="M210 350L610 335M400 290L820 520M1010 330L400 510M610 565L210 350M400 290L1010 330M820 275L610 565"/>
+    </g>
+    <g fill="#cdaa60"><circle cx="210" cy="350" r="7"/><circle cx="400" cy="290" r="7"/><circle cx="610" cy="335" r="7"/><circle cx="820" cy="275" r="7"/><circle cx="1010" cy="330" r="7"/><circle cx="820" cy="520" r="7"/><circle cx="610" cy="565" r="7"/><circle cx="400" cy="510" r="7"/></g>
+    <g fill="#0a1b35" stroke="#cdaa60" stroke-width="2"><rect x="500" y="378" width="220" height="108" rx="4"/></g>
+    <text x="610" y="425" text-anchor="middle" fill="#e9d8b3" font-size="28" font-weight="700">ODOO ERP</text>
+    <text x="610" y="454" text-anchor="middle" fill="#fff" fill-opacity=".5" font-size="13" letter-spacing="3">OPERATING CORE</text>
+    <g fill="#fff" fill-opacity=".5" font-size="14" letter-spacing="2"><text x="150" y="325">PRODUCTION</text><text x="760" y="250">INVENTORY</text><text x="965" y="375">LOGISTICS</text><text x="755" y="555">FINANCE</text><text x="330" y="555">PROCUREMENT</text></g>
+    <text x="70" y="700" fill="#fff" fill-opacity=".38" font-size="13" letter-spacing="2">TEMPORARY PROJECT VISUAL · NOT A SCREENSHOT</text>
+  </g>
+</svg>

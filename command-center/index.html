@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="#0b1f3a" name="theme-color">
+  <meta content="noindex, nofollow" name="robots">
+  <title>Operations &amp; Supply Chain Command Center | Tamer M. Hafez</title>
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+  <section class="demo-ribbon" aria-label="Demonstration notice" data-i18n-aria="demoNotice" data-i18n="demoRibbon">PORTFOLIO DEMONSTRATION · ILLUSTRATIVE DATA · NOT A LIVE ERP SYSTEM</section>
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <div class="brand-mark">TMH<span></span></div>
+        <div class="brand-copy">
+          <strong>COMMAND CENTER</strong>
+          <small>OPERATIONS &amp; SUPPLY CHAIN</small>
+        </div>
+      </div>
+      <nav class="side-nav" id="side-nav" aria-label="Modules"></nav>
+      <div class="sidebar-footer">
+        <div class="demo-chip"><span></span><span data-i18n="demoMode">DEMO MODE</span></div>
+        <p data-i18n="sidebarNote">Static portfolio prototype. No live company data.</p>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <button class="icon-button" id="sidebar-toggle" type="button" aria-label="Toggle navigation" data-i18n-aria="toggleNavigation">☰</button>
+        <div class="global-search">
+          <span aria-hidden="true">⌕</span>
+          <input id="global-search" type="search" autocomplete="off" placeholder="Search modules, tasks, suppliers, SKUs…" data-i18n-placeholder="searchPlaceholder">
+          <div class="search-results" id="search-results" hidden></div>
+        </div>
+        <div class="topbar-actions">
+          <span class="demo-badge" data-i18n="demoData">DEMO DATA</span>
+          <button class="icon-button" id="language-toggle" type="button" aria-label="Switch language" data-i18n-aria="switchLanguage">ع</button>
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle theme" data-i18n-aria="toggleTheme">◐</button>
+          <div class="avatar" title="Tamer M. Hafez">TH</div>
+        </div>
+      </header>
+      <main id="module-content" tabindex="-1"></main>
+      <footer class="app-footer">
+        <span>© <span id="year"></span> Tamer M. Hafez</span>
+        <span data-i18n="footerNote">Portfolio Demonstration · Illustrative Data · Not a Live ERP System</span>
+      </footer>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"></section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

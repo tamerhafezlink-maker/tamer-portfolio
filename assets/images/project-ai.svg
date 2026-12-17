@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">AI and Business Automation project visual</title>
+  <desc id="desc">Temporary abstract project visual, not a screenshot.</desc>
+  <defs><pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#cdaa60" stroke-opacity=".08"/></pattern><radialGradient id="glow"><stop stop-color="#cdaa60" stop-opacity=".2"/><stop offset="1" stop-color="#cdaa60" stop-opacity="0"/></radialGradient></defs>
+  <rect width="1200" height="750" fill="#101d2c"/><rect width="1200" height="750" fill="url(#grid)"/><circle cx="930" cy="360" r="330" fill="url(#glow)"/>
+  <g font-family="Arial, sans-serif">
+    <text x="70" y="82" fill="#cdaa60" font-size="16" letter-spacing="5">PERSONAL PROJECT</text>
+    <text x="70" y="145" fill="#fff" font-family="Georgia, serif" font-size="54">AI &amp; Business</text>
+    <text x="70" y="204" fill="#fff" font-family="Georgia, serif" font-size="54">Automation</text>
+    <g stroke="#cdaa60" stroke-opacity=".3" fill="none" stroke-width="2"><path d="M710 250L870 190L1040 270L1100 430L960 550L790 500L680 370Z"/><path d="M710 250L1040 270M870 190L960 550M1100 430L680 370M710 250L790 500M870 190L1100 430"/></g>
+    <g fill="#101d2c" stroke="#cdaa60" stroke-opacity=".55" stroke-width="2"><circle cx="710" cy="250" r="15"/><circle cx="870" cy="190" r="15"/><circle cx="1040" cy="270" r="26"/><circle cx="1100" cy="430" r="15"/><circle cx="960" cy="550" r="15"/><circle cx="790" cy="500" r="15"/><circle cx="680" cy="370" r="15"/></g>
+    <g fill="#e9d8b3"><circle cx="710" cy="250" r="4"/><circle cx="870" cy="190" r="4"/><circle cx="1040" cy="270" r="6"/><circle cx="1100" cy="430" r="4"/><circle cx="960" cy="550" r="4"/><circle cx="790" cy="500" r="4"/><circle cx="680" cy="370" r="4"/></g>
+    <rect x="950" y="238" width="180" height="64" rx="4" fill="#cdaa60"/><text x="1040" y="267" text-anchor="middle" fill="#0a1b35" font-size="17" font-weight="700">AI ENGINE</text><text x="1040" y="287" text-anchor="middle" fill="#0a1b35" fill-opacity=".6" font-size="11" letter-spacing="2">AUTOMATION</text>
+    <text x="70" y="700" fill="#fff" fill-opacity=".38" font-size="13" letter-spacing="2">TEMPORARY PROJECT VISUAL · NOT A SCREENSHOT</text>
+  </g>
+</svg>

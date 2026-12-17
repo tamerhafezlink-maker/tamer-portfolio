@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Operations and Supply Chain Command Center preview</title>
+  <desc id="desc">An executive workspace with navigation, operational KPIs, trends, tasks and supply chain modules.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071426"/>
+      <stop offset="1" stop-color="#123055"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e3c47f"/>
+      <stop offset="1" stop-color="#a9853e"/>
+    </linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4b8cff" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#4b8cff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#020914" flood-opacity=".35"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="760" fill="url(#bg)"/>
+  <circle cx="1080" cy="80" r="240" fill="#2f6fed" opacity=".08"/>
+  <circle cx="120" cy="720" r="220" fill="#cdaa60" opacity=".06"/>
+  <g filter="url(#shadow)">
+    <rect x="70" y="64" width="1060" height="632" rx="22" fill="#f5f7fa"/>
+    <rect x="70" y="64" width="214" height="632" rx="22" fill="#0b1f3a"/>
+    <rect x="260" y="64" width="22" height="632" fill="#0b1f3a"/>
+    <rect x="284" y="64" width="846" height="64" fill="#ffffff"/>
+    <line x1="284" y1="128" x2="1130" y2="128" stroke="#dfe6ee"/>
+    <rect x="308" y="84" width="340" height="26" rx="8" fill="#eef2f7"/>
+    <circle cx="1052" cy="97" r="15" fill="#123055"/>
+    <circle cx="1092" cy="97" r="15" fill="#cdaa60"/>
+    <rect x="96" y="92" width="38" height="38" rx="10" fill="url(#gold)"/>
+    <text x="115" y="116" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#071426">TH</text>
+    <text x="146" y="105" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff" letter-spacing="1">COMMAND</text>
+    <text x="146" y="121" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff" letter-spacing="1">CENTER</text>
+    <text x="96" y="166" font-family="Arial, sans-serif" font-size="8" font-weight="700" fill="#7189a6" letter-spacing="1.5">WORKSPACE</text>
+    <g font-family="Arial, sans-serif" font-size="10" fill="#aebfd3">
+      <rect x="88" y="184" width="178" height="34" rx="8" fill="#1b4270"/>
+      <text x="104" y="205">Executive Overview</text>
+      <text x="104" y="246">Operations Management</text>
+      <text x="104" y="287">Task Management</text>
+      <text x="104" y="328">Team Performance</text>
+      <text x="104" y="369">Procurement</text>
+      <text x="104" y="410">Supplier Performance</text>
+      <text x="104" y="451">Inventory Control</text>
+      <text x="104" y="492">Warehouse Management</text>
+      <text x="104" y="533">Supply Chain Control Tower</text>
+      <text x="104" y="574">Reports &amp; Analytics</text>
+      <text x="104" y="615">Workflows &amp; Approvals</text>
+    </g>
+    <text x="308" y="166" font-family="Arial, sans-serif" font-size="9" font-weight="700" fill="#157a58" letter-spacing="1.2">EXECUTIVE OVERVIEW</text>
+    <text x="308" y="194" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#172435">Operations &amp; Supply Chain</text>
+    <rect x="1002" y="166" width="104" height="32" rx="8" fill="#0b1f3a"/>
+    <text x="1054" y="187" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff">REPORT</text>
+    <g>
+      <rect x="308" y="218" width="188" height="92" rx="12" fill="#ffffff" stroke="#dfe6ee"/>
+      <rect x="512" y="218" width="188" height="92" rx="12" fill="#ffffff" stroke="#dfe6ee"/>
+      <rect x="716" y="218" width="188" height="92" rx="12" fill="#ffffff" stroke="#dfe6ee"/>
+      <rect x="920" y="218" width="186" height="92" rx="12" fill="#ffffff" stroke="#dfe6ee"/>
+      <g font-family="Arial, sans-serif" font-size="9" fill="#66758a">
+        <text x="326" y="242">Operational Efficiency</text>
+        <text x="530" y="242">Task Completion</text>
+        <text x="734" y="242">On-Time Delivery</text>
+        <text x="938" y="242">Inventory Accuracy</text>
+      </g>
+      <g font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#172435">
+        <text x="326" y="278">—</text>
+        <text x="530" y="278">—</text>
+        <text x="734" y="278">—</text>
+        <text x="938" y="278">—</text>
+      </g>
+      <g stroke-width="5" stroke-linecap="round">
+        <line x1="326" y1="294" x2="468" y2="294" stroke="#e8eef5"/>
+        <line x1="326" y1="294" x2="432" y2="294" stroke="#1f9d73"/>
+        <line x1="530" y1="294" x2="672" y2="294" stroke="#e8eef5"/>
+        <line x1="530" y1="294" x2="620" y2="294" stroke="#2f6fed"/>
+        <line x1="734" y1="294" x2="876" y2="294" stroke="#e8eef5"/>
+        <line x1="734" y1="294" x2="808" y2="294" stroke="#cdaa60"/>
+        <line x1="938" y1="294" x2="1080" y2="294" stroke="#e8eef5"/>
+        <line x1="938" y1="294" x2="850" y2="294" stroke="#1f9d73"/>
+      </g>
+    </g>
+    <rect x="308" y="332" width="504" height="230" rx="14" fill="#ffffff" stroke="#dfe6ee"/>
+    <text x="328" y="360" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#172435">Performance Trend</text>
+    <g stroke="#e7edf4">
+      <line x1="332" y1="390" x2="788" y2="390"/>
+      <line x1="332" y1="432" x2="788" y2="432"/>
+      <line x1="332" y1="474" x2="788" y2="474"/>
+      <line x1="332" y1="516" x2="788" y2="516"/>
+    </g>
+    <path d="M332 500 C372 484 392 492 424 470 S486 444 520 452 S580 424 612 434 S680 398 712 408 S760 380 788 388 L788 526 L332 526 Z" fill="url(#area)"/>
+    <path d="M332 500 C372 484 392 492 424 470 S486 444 520 452 S580 424 612 434 S680 398 712 408 S760 380 788 388" fill="none" stroke="#2f6fed" stroke-width="3"/>
+    <path d="M332 514 C380 508 402 492 444 498 S512 472 556 480 S628 454 668 462 S744 438 788 444" fill="none" stroke="#1f9d73" stroke-width="3"/>
+    <rect x="832" y="332" width="274" height="230" rx="14" fill="#ffffff" stroke="#dfe6ee"/>
+    <text x="852" y="360" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#172435">Management Focus</text>
+    <g font-family="Arial, sans-serif" font-size="9" fill="#66758a">
+      <text x="852" y="392">OPERATIONS</text><text x="852" y="446">PROCUREMENT</text><text x="852" y="500">INVENTORY</text>
+    </g>
+    <g fill="#eef2f7">
+      <rect x="852" y="404" width="232" height="8" rx="4"/><rect x="852" y="458" width="232" height="8" rx="4"/><rect x="852" y="512" width="232" height="8" rx="4"/>
+    </g>
+    <g fill="#2f6fed">
+      <rect x="852" y="404" width="172" height="8" rx="4"/><rect x="852" y="458" width="196" height="8" rx="4"/><rect x="852" y="512" width="148" height="8" rx="4"/>
+    </g>
+    <rect x="308" y="584" width="798" height="88" rx="14" fill="#0b1f3a"/>
+    <text x="330" y="614" font-family="Arial, sans-serif" font-size="9" font-weight="700" fill="#cdaa60" letter-spacing="1.2">ONE EXECUTIVE VIEW</text>
+    <text x="330" y="640" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Operations · Procurement · Inventory · Warehouse · Supply Chain</text>
+    <circle cx="1070" cy="628" r="22" fill="#cdaa60"/>
+    <path d="M1062 628h16m-6-6 6 6-6 6" fill="none" stroke="#071426" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
