@@ -761,10 +761,10 @@
     const target = document.getElementById('source-origin');
     if (!target) return;
     const here = location.hostname;
-    const store = API_ORIGIN ? API_ORIGIN.replace(/^https:\/\//, '') : here;
+    const store = API_ORIGIN ? API_ORIGIN.replace(/^https:\/\//, '') : '';
     target.textContent = language === 'ar'
-      ? 'أنت الآن على ' + here + ' · البيانات من ' + store + ' · نفس الأرقام على كل النسخ'
-      : 'you are on ' + here + ' · data from ' + store + ' · same numbers on every copy';
+      ? 'أنت الآن على ' + here + ' · ' + (store ? 'البيانات من ' + store : 'البيانات على نفس الخادم') + ' · نفس الأرقام على كل النسخ'
+      : 'you are on ' + here + ' · ' + (store ? 'data from ' + store : 'data on this same server') + ' · same numbers on every copy';
   }
 
   function renderDashboard() {
