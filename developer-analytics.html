@@ -1,323 +1,136 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+
+<html dir="ltr" lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>لوحة تحليلات الزيارة | Tamer Mohamed Hafez</title>
-<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
-<style>
-  :root{--navy:#0b1f3a;--line:rgba(160,190,230,.16);--gold:#cdAA60;--gold-2:#e3c98d;
-    --text:#e9f0f9;--muted:#8ba3c2;--green:#3ecf8e;--red:#ef6a6a;--card:#102843}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--navy);color:var(--text);font-family:"Segoe UI",Tahoma,-apple-system,system-ui,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-  a{color:var(--gold-2);text-decoration:none}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
-  header{position:sticky;top:0;z-index:20;background:rgba(11,31,58,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
-  .hrow{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:66px;flex-wrap:wrap}
-  .brand{display:flex;align-items:center;gap:10px}
-  .mark{width:36px;height:36px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-weight:800;font-size:12px;letter-spacing:.06em}
-  .brand h1{margin:0;font-size:14px;letter-spacing:.04em}
-  .brand p{margin:2px 0 0;font-size:10px;color:var(--muted)}
-  .hbtns{display:flex;gap:8px;flex-wrap:wrap}
-  .btn{min-height:36px;padding:8px 14px;border:1px solid var(--gold);background:rgba(205,170,96,.08);color:var(--gold-2);
-    font-size:11px;font-weight:800;letter-spacing:.08em;cursor:pointer;text-transform:uppercase;border-radius:6px;font-family:inherit}
-  .btn:hover{background:var(--gold);color:var(--navy)}
-  .btn.ghost{border-color:var(--line);color:var(--muted);background:transparent}
-  .btn.ghost:hover{border-color:var(--gold);color:var(--gold-2);background:transparent}
-  .btn:disabled{opacity:.45;cursor:progress}
-  main{padding:26px 0 70px}
-  .gate{max-width:390px;margin:12vh auto;padding:26px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-align:center}
-  .gate h2{margin:0 0 6px;font-size:17px}
-  .gate p{margin:0 0 16px;font-size:12px;color:var(--muted);line-height:1.7}
-  .gate input{width:100%;padding:12px 14px;background:#0c2038;border:1px solid var(--line);color:var(--text);border-radius:8px;font-size:14px;text-align:center;letter-spacing:.14em}
-  .gate input:focus{outline:none;border-color:var(--gold)}
-  .gate .btn{width:100%;margin-top:12px}
-  .err{color:var(--red);font-size:12px;min-height:16px;margin-top:8px}
-  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
-  .kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:15px 16px}
-  .kpi span{display:block;font-size:11px;color:var(--muted)}
-  .kpi strong{display:block;margin-top:6px;font-size:26px;font-weight:800;color:var(--gold-2);font-variant-numeric:tabular-nums}
-  .kpi small{display:block;margin-top:3px;font-size:10px;color:var(--muted)}
-  section.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
-  section.card h3{margin:0 0 14px;font-size:13px;letter-spacing:.06em;color:var(--gold-2);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-  section.card h3 em{font-style:normal;font-size:10px;color:var(--muted);letter-spacing:0}
-  .chart{display:flex;align-items:flex-end;gap:6px;height:140px;padding-top:8px}
-  .bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%}
-  .bar i{display:block;width:100%;background:linear-gradient(180deg,var(--gold),rgba(205,170,96,.22));border-radius:3px 3px 0 0;min-height:2px;transition:height .3s}
-  .bar b{font-size:9px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
-  .bar u{text-decoration:none;font-size:9px;color:var(--muted);opacity:.75}
-  table{width:100%;border-collapse:collapse;font-size:12px}
-  th,td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--line)}
-  th{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.05em;text-transform:uppercase}
-  tbody tr:hover{background:rgba(205,170,96,.05)}
-  td.num{font-variant-numeric:tabular-nums;font-weight:700;color:var(--gold-2)}
-  .flag{font-size:17px;line-height:1}
-  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;border:1px solid rgba(62,207,142,.45);color:var(--green)}
-  .two{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
-  .note{margin-top:16px;padding:13px 15px;border:1px dashed var(--line);border-radius:8px;font-size:11px;line-height:1.9;color:var(--muted)}
-  .note b{color:var(--gold-2)}
-  .empty{padding:16px;text-align:center;color:var(--muted);font-size:12px;line-height:1.9}
-  .spin{display:inline-block;width:13px;height:13px;border:2px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px}
-  @keyframes sp{to{transform:rotate(360deg)}}
-  footer{border-top:1px solid var(--line);padding:18px 0;font-size:10px;color:var(--muted);text-align:center}
-  @media(max-width:760px){.two{grid-template-columns:1fr}.chart{height:110px}.bar u{display:none}}
-</style>
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="#0a1b35" name="theme-color">
+<meta content="noindex, nofollow" name="robots">
+<title>Developer Analytics | Cloud + Local</title>
+<link href="assets/images/favicon.svg" rel="icon" type="image/svg+xml">
+<link href="style.css" rel="stylesheet">
 </head>
-<body>
-
-<header>
-  <div class="wrap hrow">
-    <div class="brand">
-      <div class="mark">TMH</div>
-      <div>
-        <h1>لوحة تحليلات الزيارة</h1>
-        <p>أرقام حقيقية من كل الزوار · بدون كوكيز · بدون بيانات شخصية</p>
-      </div>
-    </div>
-    <div class="hbtns">
-      <button class="btn" id="refresh" type="button">تحديث</button>
-      <a class="btn ghost" href="./">رجوع للموقع</a>
-    </div>
-  </div>
+<body class="analytics-page" data-lang="en" data-page="analytics">
+<main aria-label="Local developer analytics" id="analytics-root">
+<section class="login-screen" id="login-screen">
+<div class="login-card">
+<span class="brand-mark">TMH<span></span></span>
+<p class="eyebrow light"><span></span><span>DEVELOPER ACCESS</span></p>
+<h1 data-ar="تحليلات المطور" data-en="Developer Analytics" id="developer-login-heading">Developer Analytics</h1>
+<p data-ar="لوحة تحليلات تعرض الأحداث الفعلية من جميع الأجهزة المتزامنة، مع نسخة محلية احتياطية." data-en="Analytics dashboard showing actual events from all synced devices, with a local backup.">Analytics dashboard showing actual events from all synced devices, with a local backup.</p>
+<div class="login-warning" data-ar="بوابة كلمة المرور المحلية يمكن تجاوزها. في الإنتاج استخدم رمز مسؤول Cloudflare KV؛ لا تضع بيانات حساسة في اللوحة." data-en="The local password gate can be bypassed. In production, use the Cloudflare KV admin token; do not store sensitive data in this dashboard.">The local password gate can be bypassed. In production, use the Cloudflare KV admin token; do not store sensitive data in this dashboard.</div>
+<form id="developer-login-form">
+<label class="login-field"><span data-ar="كلمة مرور المطور المحلية" data-en="Local Developer Password">Local Developer Password</span><input autocomplete="current-password" id="developer-password" name="password" type="password"></label>
+<label class="login-field"><span data-ar="رمز مسؤول Cloudflare (الإنتاج)" data-en="Cloudflare Admin Token (production)">Cloudflare Admin Token (production)</span><input autocomplete="off" id="developer-token" name="token" placeholder="ANALYTICS_ADMIN_TOKEN" type="password"></label>
+<p aria-live="polite" class="login-error" id="login-error" role="status"></p>
+<button class="button button-gold" id="demo-login" type="submit"><span data-ar="فتح لوحة التحكم" data-en="Unlock Dashboard">Unlock Dashboard</span><span aria-hidden="true">↗</span></button>
+</form>
+<a class="login-back" data-ar="← العودة إلى الملف التنفيذي" data-en="← Back to portfolio" href="index.html">← Back to portfolio</a>
+</div>
+</section>
+<div hidden id="analytics-app">
+<header class="analytics-header">
+<div class="container analytics-header-inner">
+<div class="analytics-title">
+<span class="brand-mark">TMH<span></span></span>
+<div><h1 data-ar="تحليلات المطور" data-en="Developer Analytics" id="developer-dashboard-heading">Developer Analytics</h1><p data-ar="أحداث سحابية ومحلية فعلية · جميع الأجهزة المتزامنة" data-en="Actual cloud + local events · All synced devices">Actual cloud + local events · All synced devices</p></div>
+</div>
+<div class="analytics-header-actions">
+<button class="button button-outline" id="language-toggle" type="button">العربية</button>
+<a class="button button-outline back-portfolio" data-ar="الملف التنفيذي" data-en="Portfolio" href="index.html">Portfolio</a>
+<button class="button button-navy" data-ar="خروج" data-en="Logout" id="logout" type="button">Logout</button>
+</div>
+</div>
 </header>
-
-<main class="wrap">
-
-  <div class="gate" id="gate">
-    <h2>مساحة المطوّر</h2>
-    <p>الصفحة دي لصاحب الموقع. اكتب رمز الدخول.</p>
-    <input id="code" type="password" autocomplete="off" placeholder="الرمز">
-    <button class="btn" id="enter" type="button">دخول</button>
-    <div class="err" id="gErr"></div>
-  </div>
-
-  <div id="dash" style="display:none">
-
-    <div class="kpis" id="kpis"></div>
-
-    <section class="card">
-      <h3>الزيارات آخر 7 أيام <em id="rangeNote"></em></h3>
-      <div class="chart" id="chart"></div>
-    </section>
-
-    <div class="two">
-      <section class="card">
-        <h3>الدول العربية <em>مين زار ومن أي بلد</em></h3>
-        <div id="arab"></div>
-      </section>
-      <section class="card">
-        <h3>الصفحات</h3>
-        <div id="pages"></div>
-      </section>
-    </div>
-
-    <section class="card">
-      <h3>آخر الزيارات على هذا الجهاز
-        <em><button class="btn ghost" id="clearLog" type="button" style="min-height:26px;padding:3px 10px;font-size:10px">مسح السجل المحلي</button></em>
-      </h3>
-      <div id="log"></div>
-    </section>
-
-    <div class="note">
-      <b>الأرقام حقيقية:</b> العدّادات على شبكة عدّاد عامة مجانية، يعني كل زائر من أي جهاز في العالم بيزوّدها — مش مربوطة بجهازك.
-      اللي بنعرفه: <b>البلد</b> (من عنوان الشبكة) · <b>الصفحة</b> · <b>الجهاز</b> · <b>المصدر</b> · <b>الوقت</b>.
-      اللي مش بنعرفه ومش بنحاول نعرفه: <b>اسم الزائر</b> — مفيش تتبّع شخصي ولا كوكيز.
-      جدول «آخر الزيارات» بيعرض التفاصيل الكاملة للزيارات اللي حصلت على <b>المتصفح ده بس</b>.
-    </div>
-
-    <div class="note" id="statusNote" style="border-style:solid"></div>
-  </div>
+<div class="container analytics-main">
+<div class="local-banner" role="note">
+<span aria-hidden="true">⚠</span>
+<div><strong>ACTUAL ANALYTICS — CLOUD + LOCAL</strong><p data-ar="تعرض هذه اللوحة الأحداث الفعلية من Cloudflare KV مع الأحداث المحلية غير المتزامنة. لا نخزن IP الخام أو GPS أو إحداثيات دقيقة. تُسجل الدولة والمدينة التقريبيتان من Cloudflare_edge عند توفرهما، وقد يتأخر KV بضع ثوانٍ." data-en="This dashboard shows actual Cloudflare KV events plus unsynced local events. It does not store raw IP addresses, GPS or precise coordinates. Country and approximate city are read from Cloudflare edge metadata when available; KV may take a few seconds to update.">This dashboard shows actual Cloudflare KV events plus unsynced local events. It does not store raw IP addresses, GPS or precise coordinates. Country and approximate city are read from Cloudflare edge metadata when available; KV may take a few seconds to update.</p></div>
+</div>
+<div class="analytics-toolbar">
+<div class="filter-group">
+<div class="filter-field"><label data-ar="الفترة" data-en="Period" for="period-select">Period</label><select id="period-select"><option data-ar="اليوم" data-en="Today" value="today">Today</option><option data-ar="آخر 7 أيام" data-en="Last 7 days" value="7">Last 7 days</option><option data-ar="آخر 30 يومًا" data-en="Last 30 days" selected value="30">Last 30 days</option><option data-ar="آخر 90 يومًا" data-en="Last 90 days" value="90">Last 90 days</option><option data-ar="فترة مخصصة" data-en="Custom range" value="custom">Custom range</option></select></div>
+<div class="filter-field" hidden id="custom-from-field"><label data-ar="من" data-en="From" for="date-from">From</label><input id="date-from" type="date"></div>
+<div class="filter-field" hidden id="custom-to-field"><label data-ar="إلى" data-en="To" for="date-to">To</label><input id="date-to" type="date"></div>
+<div class="filter-field"><label data-ar="تجميع الرسم" data-en="Chart grouping" for="granularity-select">Chart grouping</label><select id="granularity-select"><option data-ar="يومي" data-en="Daily" value="daily">Daily</option><option data-ar="أسبوعي" data-en="Weekly" value="weekly">Weekly</option><option data-ar="شهري" data-en="Monthly" value="monthly">Monthly</option></select></div>
+<button class="button button-navy" data-ar="تطبيق" data-en="Apply" id="apply-filters" type="button">Apply</button>
+</div>
+<div class="toolbar-actions">
+<button class="button button-outline" data-ar="تحديث السحابة" data-en="Refresh Cloud" id="refresh-cloud" type="button">Refresh Cloud</button>
+<button class="button button-outline" data-ar="تصدير CSV" data-en="Export CSV" id="export-csv" type="button">Export CSV</button>
+<button class="button button-outline" data-ar="طباعة / PDF" data-en="Print / PDF" id="print-report" type="button">Print / PDF</button>
+<button class="button button-outline" data-ar="تنقية السجل" data-en="Clean Up Log" id="clear-local" type="button">Clean Up Log</button>
+</div>
+</div>
+<div class="table-footer analytics-update-row">
+<p id="cloud-status" aria-live="polite" data-ar="الوضع المحلي فقط. أدخل رمز المسؤول لمزامنة جميع الأجهزة." data-en="Local-only mode. Enter the admin token to sync all devices.">Local-only mode. Enter the admin token to sync all devices.</p>
+<p><span data-ar="آخر تحديث" data-en="Last updated">Last updated</span>: <strong id="last-updated">—</strong></p>
+</div>
+<section aria-label="Key metrics" class="kpi-grid">
+<article class="kpi-card"><span data-ar="إجمالي الزيارات" data-en="Total Visits">Total Visits</span><strong id="kpi-visits">0</strong><small id="compare-visits">—</small></article>
+<article class="kpi-card"><span data-ar="الزوار الفريدون" data-en="Unique Visitors">Unique Visitors</span><strong id="kpi-unique">0</strong><small id="compare-unique">—</small></article>
+<article class="kpi-card"><span data-ar="معاينات السيرة الذاتية" data-en="CV Previews">CV Previews</span><strong id="kpi-previews">0</strong><small id="compare-previews">—</small></article>
+<article class="kpi-card"><span data-ar="تحميلات السيرة الذاتية" data-en="CV Downloads">CV Downloads</span><strong id="kpi-downloads">0</strong><small id="compare-downloads">—</small></article>
+<article class="kpi-card"><span data-ar="الجلسات" data-en="Sessions">Sessions</span><strong id="kpi-sessions">0</strong><small id="compare-sessions">—</small></article>
+<article class="kpi-card"><span data-ar="معدل التحميل" data-en="Download Rate">Download Rate</span><strong id="kpi-conversion">0%</strong><small data-ar="التحميلات ÷ الزيارات" data-en="Downloads ÷ visits">Downloads ÷ visits</small></article>
+<article class="kpi-card"><span data-ar="زيارات اليوم" data-en="Visits Today">Visits Today</span><strong id="kpi-today">0</strong><small data-ar="التاريخ المحلي الحالي" data-en="Current local date">Current local date</small></article>
+<article class="kpi-card"><span data-ar="الأحداث المخزّنة (كل الوقت)" data-en="Stored Events (all time)">Stored Events (all time)</span><strong id="kpi-events">0</strong><small id="kpi-events-note" data-ar="إجمالي المخزّن على الخادم" data-en="Total stored on the server">Total stored on the server</small></article>
+</section>
+<section class="chart-grid">
+<article class="panel">
+<div class="panel-header"><div><h2 data-ar="الزيارات ونشاط السيرة الذاتية" data-en="Visits &amp; CV Activity">Visits &amp; CV Activity</h2><p data-ar="اتجاه يومي أو أسبوعي أو شهري" data-en="Daily, weekly or monthly trend">Daily, weekly or monthly trend</p></div><span class="local-tag">LIVE</span></div>
+<div class="panel-body"><svg aria-label="Visits and CV activity chart" class="line-chart" id="line-chart" role="img" viewBox="0 0 720 260"></svg></div>
+</article>
+<article class="panel">
+<div class="panel-header"><div><h2 data-ar="مصادر الزيارات" data-en="Traffic Sources">Traffic Sources</h2><p data-ar="التوزيع الفعلي للمصادر" data-en="Actual source distribution">Actual source distribution</p></div><span class="local-tag">LIVE</span></div>
+<div class="panel-body"><div class="donut-wrap"><svg aria-label="Traffic sources donut chart" class="donut" id="source-donut" role="img" viewBox="0 0 180 180"></svg><div class="legend" id="source-legend"></div></div></div>
+</article>
+<article class="panel">
+<div class="panel-header"><div><h2 data-ar="المواقع" data-en="Sites">Sites</h2><p data-ar="الزيارات جاية من Cloudflare ولا GitHub" data-en="Visits split by published copy">Visits split by published copy</p></div><span class="local-tag">LIVE</span></div>
+<div class="panel-body"><div class="donut-wrap"><svg aria-label="Sites donut chart" class="donut" id="site-donut" role="img" viewBox="0 0 180 180"></svg><div class="legend" id="site-legend"></div></div></div>
+</article>
+</section>
+<section class="chart-grid-three">
+<article class="panel"><div class="panel-header"><div><h2 data-ar="الدول" data-en="Countries">Countries</h2><p data-ar="أكثر الدول فتحًا للموقع" data-en="Top countries opening the site">Top countries opening the site</p></div><span class="local-tag">LIVE</span></div><div class="panel-body"><div class="bar-list" id="country-bars"></div></div></article>
+<article class="panel"><div class="panel-header"><div><h2 data-ar="المدن" data-en="Cities">Cities</h2><p data-ar="أكثر المدن فتحًا للموقع" data-en="Top cities opening the site">Top cities opening the site</p></div><span class="local-tag">LIVE</span></div><div class="panel-body"><div class="bar-list" id="city-bars"></div></div></article>
+<article class="panel"><div class="panel-header"><div><h2 data-ar="مكان الفتح" data-en="Open Place">Open Place</h2><p data-ar="الصفحات التي فُتحت منها الزيارات" data-en="Pages the visits opened from">Pages the visits opened from</p></div><span class="local-tag">LIVE</span></div><div class="panel-body"><div class="bar-list" id="path-bars"></div></div></article>
+</section>
+<section class="chart-grid-three">
+<article class="panel"><div class="panel-header"><div><h2 data-ar="الأقسام الأكثر مشاهدة" data-en="Top Sections" id="sections-heading">Top Sections</h2><p data-ar="الأقسام التي شوهدت فعليًا" data-en="Sections actually viewed">Sections actually viewed</p></div><span class="local-tag">LIVE</span></div><div class="panel-body"><div class="bar-list" id="section-bars"></div></div></article>
+<article class="panel"><div class="panel-header"><div><h2 data-ar="الأجهزة" data-en="Devices">Devices</h2><p data-ar="كمبيوتر / موبايل / تابلت" data-en="Desktop / Mobile / Tablet">Desktop / Mobile / Tablet</p></div><span class="local-tag">LIVE</span></div><div class="panel-body"><div class="donut-wrap"><svg aria-label="Devices donut chart" class="donut" id="device-donut" role="img" viewBox="0 0 180 180"></svg><div class="legend" id="device-legend"></div></div></div></article>
+<article class="panel"><div class="panel-header"><div><h2 data-ar="المتصفحات" data-en="Browsers">Browsers</h2><p data-ar="التوزيع الفعلي للمتصفحات" data-en="Actual browser distribution">Actual browser distribution</p></div><span class="local-tag">LIVE</span></div><div class="panel-body"><div class="bar-list" id="browser-bars"></div></div></article>
+</section>
+<section class="chart-grid">
+<article class="panel">
+<div class="panel-header"><div><h2 data-ar="أحدث الزيارات" data-en="Recent Visits" id="recent-visits-heading">Recent Visits</h2><p data-ar="زيارات فعلية من جميع الأجهزة المتزامنة" data-en="Actual visits from all synced devices">Actual visits from all synced devices</p></div><span class="local-tag">LIVE</span></div>
+<section aria-labelledby="recent-visits-heading" class="panel-body table-wrap" tabindex="0"><table><thead><tr><th data-ar="التاريخ والوقت" data-en="Date &amp; Time">Date &amp; Time</th><th data-ar="المصدر" data-en="Source">Source</th><th data-ar="الدولة" data-en="Country">Country</th><th data-ar="المدينة" data-en="City">City</th><th data-ar="الجهاز" data-en="Device">Device</th><th data-ar="المتصفح" data-en="Browser">Browser</th><th data-ar="نظام التشغيل" data-en="OS">OS</th></tr></thead><tbody id="recent-visits-body"></tbody></table></section>
+</article>
+<article class="panel">
+<div class="panel-header"><div><h2 data-ar="نشاط السيرة الذاتية الأخير" data-en="Recent CV Activity" id="cv-activity-heading">Recent CV Activity</h2><p data-ar="المعاينة والتحميل حدثان منفصلان" data-en="Preview and download are separate events">Preview and download are separate events</p></div><span class="local-tag">LIVE</span></div>
+<section aria-labelledby="cv-activity-heading" class="panel-body table-wrap" tabindex="0"><table><thead><tr><th data-ar="التاريخ والوقت" data-en="Date &amp; Time">Date &amp; Time</th><th data-ar="الحدث" data-en="Event">Event</th><th data-ar="المصدر" data-en="Source">Source</th><th data-ar="الدولة" data-en="Country">Country</th><th data-ar="المدينة" data-en="City">City</th><th data-ar="الجهاز" data-en="Device">Device</th></tr></thead><tbody id="cv-activity-body"></tbody></table></section>
+</article>
+</section>
+<section class="panel">
+<div class="panel-header"><div><h2 data-ar="سجل الأحداث" data-en="Activity Log" id="activity-log-heading">Activity Log</h2><p data-ar="تصفية الأحداث الفعلية" data-en="Filter actual events">Filter actual events</p></div><span class="local-tag">LIVE</span></div>
+<div class="panel-body">
+<div class="analytics-toolbar log-toolbar">
+<div class="filter-group">
+<div class="filter-field filter-toggle"><label class="toggle-label"><input type="checkbox" id="log-region-only"> <span data-ar="مصر والخليج فقط" data-en="Egypt &amp; Gulf only">Egypt &amp; Gulf only</span></label></div>
+<div class="filter-field"><label data-ar="الدولة" data-en="Country" for="log-country">Country</label><select id="log-country"><option data-ar="كل الدول" data-en="All countries" value="">All countries</option></select></div>
+<div class="filter-field"><label data-ar="الحدث" data-en="Event" for="log-event">Event</label><select id="log-event"><option data-ar="كل الأحداث" data-en="All events" value="">All events</option><option data-ar="زيارة الموقع" data-en="Site visit" value="visit">Site visit</option><option data-ar="معاينة CV" data-en="CV preview" value="cv_preview">CV preview</option><option data-ar="تحميل CV" data-en="CV download" value="cv_download">CV download</option><option data-ar="مشاهدة قسم" data-en="Section view" value="section_view">Section view</option><option data-ar="نسخ الإيميل" data-en="Email copied" value="email_copy">Email copied</option></select></div>
+<div class="filter-field"><label data-ar="المصدر" data-en="Source" for="log-source">Source</label><select id="log-source"><option data-ar="كل المصادر" data-en="All sources" value="">All sources</option><option>LinkedIn</option><option>Google</option><option>Direct</option><option>Referral</option><option>Other</option></select></div>
+<div class="filter-field"><label data-ar="بحث" data-en="Search" for="log-search">Search</label><input id="log-search" placeholder="City, browser, section…" type="search"></div>
+</div>
+</div>
+<section aria-labelledby="activity-log-heading" class="table-wrap" tabindex="0"><table><thead><tr><th data-ar="التاريخ والوقت" data-en="Date &amp; Time">Date &amp; Time</th><th data-ar="الحدث" data-en="Event">Event</th><th data-ar="المصدر" data-en="Source">Source</th><th data-ar="الدولة" data-en="Country">Country</th><th data-ar="المدينة" data-en="City">City</th><th data-ar="الجهاز" data-en="Device">Device</th><th data-ar="المتصفح" data-en="Browser">Browser</th><th data-ar="نظام التشغيل" data-en="OS">OS</th><th data-ar="نوع البيانات" data-en="Data Type">Data Type</th></tr></thead><tbody id="activity-log-body"></tbody></table></section>
+<div class="table-footer"><span id="log-count">0 events</span><div><label data-ar="الصفوف" data-en="Rows" for="log-page-size">Rows</label> <select id="log-page-size"><option>10</option><option>25</option><option>50</option></select> <button class="button button-outline" data-ar="السابق" data-en="Previous" id="log-prev" type="button">Previous</button> <button class="button button-outline" data-ar="التالي" data-en="Next" id="log-next" type="button">Next</button></div></div>
+</div>
+</section>
+<p class="analytics-footnote" data-ar="ملاحظة الخصوصية: الدولة والمدينة تقريبيتان من Cloudflare_edge وقد لا تتوفر المدينة أو قد تكون غير دقيقة على بعض الشبكات. لا نخزن IP الخام أو GPS. KV قد يتأخر بضع ثوانٍ، وإرسال الأحداث يحتاج Rate Limiting." data-en="Privacy note: country and city are approximate Cloudflare edge metadata; city may be unavailable or inaccurate on some networks. Raw IP addresses and GPS are not stored. KV may take a few seconds to update; public submission still needs Rate Limiting.">Privacy note: country and city are approximate Cloudflare edge metadata; city may be unavailable or inaccurate on some networks. Raw IP addresses and GPS are not stored. KV may take a few seconds to update; public submission still needs Rate Limiting.</p>
+</div>
+</div>
 </main>
-
-<footer><div class="wrap">Tamer Mohamed Hafez · لوحة داخلية · لا تُفهرس ولا تُشارك</div></footer>
-
 <script src="analytics-core.js"></script>
-<script>
-(function () {
-  'use strict';
-  var A = window.TMHAnalytics;
-  var PASS = 'TMH-2026';
-  var GATE_KEY = 'tmh_dev_unlocked_v1';
-  var CACHE_KEY = 'tmh_dev_cache_v1';
-  var CACHE_TTL = 10 * 60 * 1000;
-
-  var gate = document.getElementById('gate');
-  var dash = document.getElementById('dash');
-  var codeInput = document.getElementById('code');
-  var gErr = document.getElementById('gErr');
-  var refreshBtn = document.getElementById('refresh');
-
-  function flagOf(cc) {
-    if (!cc || cc.length !== 2 || cc === 'XX') return '🌐';
-    var base = 0x1F1E6;
-    return String.fromCodePoint(base + cc.charCodeAt(0) - 65, base + cc.charCodeAt(1) - 65);
-  }
-  function fmt(n) { return (n === null || n === undefined) ? '—' : Number(n).toLocaleString('en-US'); }
-  function pct(part, total) {
-    if (!total || !part) return '—';
-    var v = part * 100 / total;
-    return (v >= 10 ? Math.round(v) : v.toFixed(1)) + '%';
-  }
-
-  function unlock() {
-    try { sessionStorage.setItem(GATE_KEY, '1'); } catch (e) {}
-    gate.style.display = 'none';
-    dash.style.display = 'block';
-    load(false);
-  }
-  function tryUnlock() {
-    if ((codeInput.value || '').trim().toUpperCase() === PASS) { unlock(); return; }
-    gErr.textContent = 'الرمز غير صحيح';
-    codeInput.value = '';
-    codeInput.focus();
-  }
-  document.getElementById('enter').addEventListener('click', tryUnlock);
-  codeInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') tryUnlock(); });
-  var unlocked = false;
-  try { unlocked = sessionStorage.getItem(GATE_KEY) === '1'; } catch (e) {}
-  if (unlocked) { unlock(); }
-
-  function readCache() {
-    try {
-      var raw = localStorage.getItem(CACHE_KEY);
-      if (!raw) return null;
-      var c = JSON.parse(raw);
-      if (!c || (Date.now() - c.t) > CACHE_TTL) return null;
-      return c;
-    } catch (e) { return null; }
-  }
-  function writeCache(map, days, today) {
-    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), map: map, days: days, today: today })); } catch (e) {}
-  }
-  function setStatus(html) {
-    var el = document.getElementById('statusNote');
-    if (el) el.innerHTML = html;
-  }
-
-  function load(force) {
-    var days = A.lastDays(7);
-    var today = A.isoDay();
-
-    if (!force) {
-      var c = readCache();
-      if (c && c.today === today && c.map) {
-        render(c.map, c.days || days, today);
-        setStatus('أرقام من آخر تحديث قبل ' + Math.round((Date.now() - c.t) / 60000) + ' دقيقة. اضغط «تحديث» لجلب الجديد.');
-        return;
-      }
-    }
-
-    var map = {};
-    refreshBtn.disabled = true;
-    setStatus('بنقرأ أرقام الزيارة <span class="spin"></span> — العدّاد المجاني بيردّ بهدوء، فالأرقام بتظهر واحدة ورا التانية');
-
-    function draw() { render(map, days, today); }
-    function done(total) {
-      writeCache(map, days, today);
-      var ok = Object.keys(map).filter(function (k) { return map[k] !== null; }).length;
-      setStatus('آخر تحديث: ' + new Date().toLocaleString('ar-EG') + ' · ' + ok + ' من ' + total + ' عدّاد' +
-        (ok < total ? ' · الباقي هيظهر مع «تحديث» بعد شوية' : ''));
-      refreshBtn.disabled = false;
-    }
-
-    // ① الأساسيات أول حاجة (4 عدّادات) — تظهر في ثانية
-    var basics = ['views', 'sessions', 'day-' + today, 'sday-' + today];
-    A.readMany(basics, 2).then(function (m) {
-      Object.keys(m).forEach(function (k) { map[k] = m[k]; });
-      draw();
-
-      // ② الدول العربية (22) — واحدة ورا التانية
-      var arabKeys = A.ARAB.map(function (c) { return 'cc-' + c[0]; });
-      A.readSequence(arabKeys, function (k, v) { map[k] = v; draw(); }, 1000).then(function () {
-        // ③ الصفحات (3)
-        var pageKeys = A.PAGES.map(function (p) { return 'page-' + p[0]; });
-        return A.readSequence(pageKeys, function (k, v) { map[k] = v; draw(); }, 1000);
-      }).then(function () {
-        // ④ رسم آخر 7 أيام (7)
-        var dayKeys = days.map(function (d) { return 'day-' + d; });
-        return A.readSequence(dayKeys, function (k, v) { map[k] = v; draw(); }, 1000);
-      }).then(function () {
-        done(basics.length + 22 + 3 + days.length);
-      });
-    }).catch(function () {
-      setStatus('تعذّر التحميل — اضغط «تحديث».');
-      refreshBtn.disabled = false;
-    });
-  }
-
-  function render(map, days, today) {
-    var views = map['views'] || 0, sessions = map['sessions'] || 0;
-    var todayViews = map['day-' + today] || 0, todaySessions = map['sday-' + today] || 0;
-
-    var arabRows = A.ARAB.map(function (c) { return { cc: c[0], name: c[1], n: map['cc-' + c[0]] || 0 }; });
-    var arabTotal = arabRows.reduce(function (s, r) { return s + r.n; }, 0);
-    var arabSeen = arabRows.filter(function (r) { return r.n > 0; }).length;
-
-    document.getElementById('kpis').innerHTML = [
-      ['إجمالي المشاهدات', fmt(views), 'كل الصفحات وكل الزوار'],
-      ['الجلسات', fmt(sessions), 'زيارة واحدة لكل جلسة'],
-      ['مشاهدات اليوم', fmt(todayViews), new Date().toLocaleDateString('ar-EG')],
-      ['زوار اليوم', fmt(todaySessions), 'جلسات جديدة النهاردة'],
-      ['دول عربية ظهرت', fmt(arabSeen), 'من 22 دولة'],
-      ['زيارات من المنطقة العربية', fmt(arabTotal), pct(arabTotal, views) + ' من الإجمالي']
-    ].map(function (k) {
-      return '<div class="kpi"><span>' + k[0] + '</span><strong>' + k[1] + '</strong><small>' + k[2] + '</small></div>';
-    }).join('');
-
-    var series = days.map(function (d) { return { d: d, n: map['day-' + d] || 0 }; });
-    var max = Math.max.apply(null, series.map(function (s) { return s.n; }).concat([1]));
-    document.getElementById('chart').innerHTML = series.map(function (s) {
-      return '<div class="bar" title="' + s.d + ' — ' + s.n + ' مشاهدة"><b>' + (s.n || '') + '</b>' +
-        '<i style="height:' + Math.round(s.n * 100 / max) + '%"></i>' +
-        '<u>' + s.d.slice(8) + '/' + s.d.slice(5, 7) + '</u></div>';
-    }).join('');
-    document.getElementById('rangeNote').textContent = days[0] + ' ← ' + today;
-
-    var arSorted = arabRows.slice().sort(function (a, b) { return b.n - a.n; }).filter(function (r) { return r.n > 0; });
-    document.getElementById('arab').innerHTML = arSorted.length
-      ? table(arSorted, views, true)
-      : '<div class="empty">لسه مفيش زيارات من دولة عربية.<br>أول ما حد يفتح الموقع من مصر أو الخليج هتظهر هنا فورًا.</div>';
-
-    var pageRows = A.PAGES.map(function (p) { return { cc: '', name: p[1], n: map['page-' + p[0]] || 0 }; })
-      .filter(function (r) { return r.n > 0; }).sort(function (a, b) { return b.n - a.n; });
-    document.getElementById('pages').innerHTML = pageRows.length ? table(pageRows, views, false)
-      : '<div class="empty">مفيش بيانات بعد.</div>';
-
-    renderLog();
-  }
-
-  function table(rows, total, showFlag) {
-    return '<table><thead><tr><th>البند</th><th>الزيارات</th><th>النسبة</th></tr></thead><tbody>' +
-      rows.map(function (r) {
-        return '<tr><td>' + (showFlag ? '<span class="flag">' + flagOf(r.cc) + '</span> ' : '') + r.name +
-          (showFlag && r.cc ? ' <span class="pill">' + r.cc + '</span>' : '') + '</td>' +
-          '<td class="num">' + fmt(r.n) + '</td><td>' + pct(r.n, total) + '</td></tr>';
-      }).join('') + '</tbody></table>';
-  }
-
-  function renderLog() {
-    var log = A.localLog();
-    var el = document.getElementById('log');
-    if (!log.length) {
-      el.innerHTML = '<div class="empty">مفيش زيارات مسجّلة على المتصفح ده لحد الآن.<br>افتح الموقع من نفس الجهاز وهتظهر هنا فورًا.</div>';
-      return;
-    }
-    el.innerHTML = '<table><thead><tr><th>الوقت</th><th>الدولة</th><th>المدينة</th><th>الصفحة</th>' +
-      '<th>الجهاز</th><th>المتصفح</th><th>المصدر</th></tr></thead><tbody>' +
-      log.slice(0, 40).map(function (v) {
-        var t = new Date(v.t);
-        return '<tr><td style="white-space:nowrap">' + t.toLocaleDateString('ar-EG') + ' · ' +
-          t.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) + '</td>' +
-          '<td><span class="flag">' + (v.flag || flagOf(v.cc)) + '</span> ' + (v.country || '—') + '</td>' +
-          '<td>' + (v.city || '—') + '</td><td>' + (v.page || '—') + '</td>' +
-          '<td>' + (v.device || '—') + '</td><td>' + (v.browser || '—') + '</td><td>' + (v.src || '—') + '</td></tr>';
-      }).join('') + '</tbody></table>';
-  }
-
-  refreshBtn.addEventListener('click', function () { if (dash.style.display !== 'none') load(true); });
-  document.getElementById('clearLog').addEventListener('click', function () { A.clearLocalLog(); renderLog(); });
-})();
-</script>
+<script src="developer-analytics.js"></script>
 </body>
 </html>
