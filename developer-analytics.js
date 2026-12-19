@@ -755,7 +755,20 @@
     }));
   }
 
+  // Makes it obvious that every copy of this dashboard (Cloudflare + GitHub)
+  // reads one shared store, so the numbers can never disagree.
+  function paintSourceNote() {
+    const target = document.getElementById('source-origin');
+    if (!target) return;
+    const here = location.hostname;
+    const store = API_ORIGIN ? API_ORIGIN.replace(/^https:\/\//, '') : here;
+    target.textContent = language === 'ar'
+      ? 'أنت الآن على ' + here + ' · البيانات من ' + store + ' · نفس الأرقام على كل النسخ'
+      : 'you are on ' + here + ' · data from ' + store + ' · same numbers on every copy';
+  }
+
   function renderDashboard() {
+    paintSourceNote();
     if (!state.from || !state.to) return;
     const allInRange = eventsInRange(state.from, state.to);
     const events = regionScoped(allInRange);
