@@ -1,140 +1,38 @@
 <!DOCTYPE html>
-
 <html dir="ltr" lang="en">
 <head>
 <meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<meta content="#0a1b35" name="theme-color">
-<meta content="noindex, nofollow" name="robots">
-<title>Developer Analytics | Cloud + Local</title>
-<link href="assets/images/favicon.svg" rel="icon" type="image/svg+xml">
-<link href="style.css" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Developer Analytics | Tamer Mohamed Hafez</title>
+<!--
+  One page, many doors.
+  The developer dashboard lives in exactly ONE place (the Cloudflare deployment,
+  which owns /api/analytics). This GitHub copy is only a door: it forwards there
+  so the two dashboards can never drift apart again.
+-->
+<link rel="canonical" href="https://tamerhafezlink-tamer-portfolio.pages.dev/developer-analytics">
+<meta http-equiv="refresh" content="0; url=https://tamerhafezlink-tamer-portfolio.pages.dev/developer-analytics">
+<style>
+  :root{color-scheme:dark}
+  html,body{margin:0;height:100%;background:#0a1b35;color:#e8eef8;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  main{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;padding:24px;gap:14px}
+  .ring{width:34px;height:34px;border-radius:50%;border:3px solid rgba(232,238,248,.25);border-top-color:#7fb3ff;animation:spin .9s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  h1{font-size:16px;font-weight:600;letter-spacing:.04em;margin:0;text-transform:uppercase;opacity:.85}
+  p{font-size:13.5px;line-height:1.7;opacity:.7;margin:0;max-width:34ch}
+  a{color:#7fb3ff;font-size:13.5px;text-decoration:none;border-bottom:1px solid rgba(127,179,255,.45);padding-bottom:1px}
+  code{font-size:12px;opacity:.65;word-break:break-all}
+</style>
 </head>
-<body class="analytics-page" data-lang="en" data-page="analytics">
-<main aria-label="Local developer analytics" id="analytics-root">
-<section class="login-screen" id="login-screen">
-<div class="login-card">
-<span class="brand-mark">TMH<span></span></span>
-<p class="eyebrow light"><span></span><span>DEVELOPER ACCESS</span></p>
-<h1 data-ar="تحليلات المطور" data-en="Developer Analytics" id="developer-login-heading">Developer Analytics</h1>
-<p data-ar="لوحة تحليلات تعرض الأحداث الفعلية من جميع الأجهزة المتزامنة، مع نسخة محلية احتياطية." data-en="Analytics dashboard showing actual events from all synced devices, with a local backup.">Analytics dashboard showing actual events from all synced devices, with a local backup.</p>
-<div class="login-warning" data-ar="بوابة كلمة المرور المحلية يمكن تجاوزها. في الإنتاج استخدم رمز مسؤول Cloudflare KV؛ لا تضع بيانات حساسة في اللوحة." data-en="The local password gate can be bypassed. In production, use the Cloudflare KV admin token; do not store sensitive data in this dashboard.">The local password gate can be bypassed. In production, use the Cloudflare KV admin token; do not store sensitive data in this dashboard.</div>
-<form id="developer-login-form">
-<label class="login-field"><span data-ar="كلمة مرور المطور المحلية" data-en="Local Developer Password">Local Developer Password</span><input autocomplete="current-password" id="developer-password" name="password" type="password"></label>
-<label class="login-field"><span data-ar="رمز مسؤول Cloudflare (الإنتاج)" data-en="Cloudflare Admin Token (production)">Cloudflare Admin Token (production)</span><input autocomplete="off" id="developer-token" name="token" placeholder="ANALYTICS_ADMIN_TOKEN" type="password"></label>
-<p aria-live="polite" class="login-error" id="login-error" role="status"></p>
-<button class="button button-gold" id="demo-login" type="submit"><span data-ar="فتح لوحة التحكم" data-en="Unlock Dashboard">Unlock Dashboard</span><span aria-hidden="true">↗</span></button>
-</form>
-<a class="login-back" data-ar="← العودة إلى الملف التنفيذي" data-en="← Back to portfolio" href="index.html">← Back to portfolio</a>
-</div>
-</section>
-<div hidden id="analytics-app">
-<header class="analytics-header">
-<div class="container analytics-header-inner">
-<div class="analytics-title">
-<span class="brand-mark">TMH<span></span></span>
-<div><h1 data-ar="تحليلات المطور" data-en="Developer Analytics" id="developer-dashboard-heading">Developer Analytics</h1><p data-ar="أحداث سحابية ومحلية فعلية · جميع الأجهزة المتزامنة" data-en="Actual cloud + local events · All synced devices">Actual cloud + local events · All synced devices</p></div>
-</div>
-<div class="analytics-header-actions">
-<button class="button button-outline" id="language-toggle" type="button">العربية</button>
-<a class="button button-outline back-portfolio" data-ar="الملف التنفيذي" data-en="Portfolio" href="index.html">Portfolio</a>
-<button class="button button-navy" data-ar="خروج" data-en="Logout" id="logout" type="button">Logout</button>
-</div>
-</div>
-</header>
-<div class="container analytics-main">
-<div class="local-banner" role="note">
-<span aria-hidden="true">⚠</span>
-<div><strong>ACTUAL ANALYTICS — CLOUD + LOCAL</strong><p data-ar="تعرض هذه اللوحة الأحداث الفعلية من Cloudflare KV مع الأحداث المحلية غير المتزامنة. لا نخزن IP الخام أو GPS أو إحداثيات دقيقة. تُسجل الدولة والمدينة التقريبيتان من Cloudflare_edge عند توفرهما، وقد يتأخر KV بضع ثوانٍ." data-en="This dashboard shows actual Cloudflare KV events plus unsynced local events. It does not store raw IP addresses, GPS or precise coordinates. Country and approximate city are read from Cloudflare edge metadata when available; KV may take a few seconds to update.">This dashboard shows actual Cloudflare KV events plus unsynced local events. It does not store raw IP addresses, GPS or precise coordinates. Country and approximate city are read from Cloudflare edge metadata when available; KV may take a few seconds to update.</p></div>
-</div>
-<div class="analytics-toolbar">
-<div class="filter-group">
-<div class="filter-field"><label data-ar="الفترة" data-en="Period" for="period-select">Period</label><select id="period-select"><option data-ar="اليوم" data-en="Today" value="today">Today</option><option data-ar="آخر 7 أيام" data-en="Last 7 days" value="7">Last 7 days</option><option data-ar="آخر 30 يومًا" data-en="Last 30 days" selected value="30">Last 30 days</option><option data-ar="آخر 90 يومًا" data-en="Last 90 days" value="90">Last 90 days</option><option data-ar="فترة مخصصة" data-en="Custom range" value="custom">Custom range</option></select></div>
-<div class="filter-field" hidden id="custom-from-field"><label data-ar="من" data-en="From" for="date-from">From</label><input id="date-from" type="date"></div>
-<div class="filter-field" hidden id="custom-to-field"><label data-ar="إلى" data-en="To" for="date-to">To</label><input id="date-to" type="date"></div>
-<div class="filter-field"><label data-ar="تجميع الرسم" data-en="Chart grouping" for="granularity-select">Chart grouping</label><select id="granularity-select"><option data-ar="يومي" data-en="Daily" value="daily">Daily</option><option data-ar="أسبوعي" data-en="Weekly" value="weekly">Weekly</option><option data-ar="شهري" data-en="Monthly" value="monthly">Monthly</option></select></div>
-<button class="button button-navy" data-ar="تطبيق" data-en="Apply" id="apply-filters" type="button">Apply</button>
-</div>
-<div class="toolbar-actions">
-<button class="button button-outline" data-ar="تحديث السحابة" data-en="Refresh Cloud" id="refresh-cloud" type="button">Refresh Cloud</button>
-<button class="button button-outline" data-ar="تصدير CSV" data-en="Export CSV" id="export-csv" type="button">Export CSV</button>
-<button class="button button-outline" data-ar="طباعة / PDF" data-en="Print / PDF" id="print-report" type="button">Print / PDF</button>
-<button class="button button-outline" data-ar="تنقية السجل" data-en="Clean Up Log" id="clear-local" type="button">Clean Up Log</button>
-</div>
-</div>
-<div class="table-footer analytics-update-row">
-<p id="cloud-status" aria-live="polite" data-ar="الوضع المحلي فقط. أدخل رمز المسؤول لمزامنة جميع الأجهزة." data-en="Local-only mode. Enter the admin token to sync all devices.">Local-only mode. Enter the admin token to sync all devices.</p>
-<p><span data-ar="آخر تحديث" data-en="Last updated">Last updated</span>: <strong id="last-updated">—</strong></p>
-</div>
-<p id="analytics-source-note" style="margin:10px 0 0;font-size:12.5px;line-height:1.65;opacity:.8;border-inline-start:3px solid currentColor;padding-inline-start:10px">
-<span data-ar="مصدر البيانات: Cloudflare (D1) — كل النسخ (Cloudflare وGitHub) بتكتب وتقرأ من نفس المكان، فالأرقام واحدة في كل اللوحات." data-en="Data source: Cloudflare (D1) — every copy (Cloudflare and GitHub) writes to and reads from the same store, so the numbers match on every dashboard.">Data source: Cloudflare (D1) — every copy reads from the same store.</span>
-<br><strong id="source-origin"></strong>
-</p>
-<section aria-label="Key metrics" class="kpi-grid">
-<article class="kpi-card"><span data-ar="إجمالي الزيارات" data-en="Total Visits">Total Visits</span><strong id="kpi-visits">0</strong><small id="compare-visits">—</small></article>
-<article class="kpi-card"><span data-ar="الزوار الفريدون" data-en="Unique Visitors">Unique Visitors</span><strong id="kpi-unique">0</strong><small id="compare-unique">—</small></article>
-<article class="kpi-card"><span data-ar="معاينات السيرة الذاتية" data-en="CV Previews">CV Previews</span><strong id="kpi-previews">0</strong><small id="compare-previews">—</small></article>
-<article class="kpi-card"><span data-ar="تحميلات السيرة الذاتية" data-en="CV Downloads">CV Downloads</span><strong id="kpi-downloads">0</strong><small id="compare-downloads">—</small></article>
-<article class="kpi-card"><span data-ar="الجلسات" data-en="Sessions">Sessions</span><strong id="kpi-sessions">0</strong><small id="compare-sessions">—</small></article>
-<article class="kpi-card"><span data-ar="معدل التحميل" data-en="Download Rate">Download Rate</span><strong id="kpi-conversion">0%</strong><small data-ar="التحميلات ÷ الزيارات" data-en="Downloads ÷ visits">Downloads ÷ visits</small></article>
-<article class="kpi-card"><span data-ar="زيارات اليوم" data-en="Visits Today">Visits Today</span><strong id="kpi-today">0</strong><small data-ar="التاريخ المحلي الحالي" data-en="Current local date">Current local date</small></article>
-<article class="kpi-card"><span data-ar="الأحداث المخزّنة (كل الوقت)" data-en="Stored Events (all time)">Stored Events (all time)</span><strong id="kpi-events">0</strong><small id="kpi-events-note" data-ar="إجمالي المخزّن على الخادم" data-en="Total stored on the server">Total stored on the server</small></article>
-</section>
-<section class="chart-grid">
-<article class="panel">
-<div class="panel-header"><div><h2 data-ar="الزيارات ونشاط السيرة الذاتية" data-en="Visits &amp; CV Activity">Visits &amp; CV Activity</h2><p data-ar="اتجاه يومي أو أسبوعي أو شهري" data-en="Daily, weekly or monthly trend">Daily, weekly or monthly trend</p></div><span class="local-tag">LIVE</span></div>
-<div class="panel-body"><svg aria-label="Visits and CV activity chart" class="line-chart" id="line-chart" role="img" viewBox="0 0 720 260"></svg></div>
-</article>
-<article class="panel">
-<div class="panel-header"><div><h2 data-ar="مصادر الزيارات" data-en="Traffic Sources">Traffic Sources</h2><p data-ar="التوزيع الفعلي للمصادر" data-en="Actual source distribution">Actual source distribution</p></div><span class="local-tag">LIVE</span></div>
-<div class="panel-body"><div class="donut-wrap"><svg aria-label="Traffic sources donut chart" class="donut" id="source-donut" role="img" viewBox="0 0 180 180"></svg><div class="legend" id="source-legend"></div></div></div>
-</article>
-<article class="panel">
-<div class="panel-header"><div><h2 data-ar="المواقع" data-en="Sites">Sites</h2><p data-ar="الزيارات جاية من Cloudflare ولا GitHub" data-en="Visits split by published copy">Visits split by published copy</p></div><span class="local-tag">LIVE</span></div>
-<div class="panel-body"><div class="donut-wrap"><svg aria-label="Sites donut chart" class="donut" id="site-donut" role="img" viewBox="0 0 180 180"></svg><div class="legend" id="site-legend"></div></div></div>
-</article>
-</section>
-<section class="chart-grid-three">
-<article class="panel"><div class="panel-header"><div><h2 data-ar="الدول" data-en="Countries">Countries</h2><p data-ar="أكثر الدول فتحًا للموقع" data-en="Top countries opening the site">Top countries opening the site</p></div><span class="local-tag">LIVE</span></div><div class="panel-body"><div class="bar-list" id="country-bars"></div></div></article>
-<article class="panel"><div class="panel-header"><div><h2 data-ar="المدن" data-en="Cities">Cities</h2><p data-ar="أكثر المدن فتحًا للموقع" data-en="Top cities opening the site">Top cities opening the site</p></div><span class="local-tag">LIVE</span></div><div class="panel-body"><div class="bar-list" id="city-bars"></div></div></article>
-<article class="panel"><div class="panel-header"><div><h2 data-ar="مكان الفتح" data-en="Open Place">Open Place</h2><p data-ar="الصفحات التي فُتحت منها الزيارات" data-en="Pages the visits opened from">Pages the visits opened from</p></div><span class="local-tag">LIVE</span></div><div class="panel-body"><div class="bar-list" id="path-bars"></div></div></article>
-</section>
-<section class="chart-grid-three">
-<article class="panel"><div class="panel-header"><div><h2 data-ar="الأقسام الأكثر مشاهدة" data-en="Top Sections" id="sections-heading">Top Sections</h2><p data-ar="الأقسام التي شوهدت فعليًا" data-en="Sections actually viewed">Sections actually viewed</p></div><span class="local-tag">LIVE</span></div><div class="panel-body"><div class="bar-list" id="section-bars"></div></div></article>
-<article class="panel"><div class="panel-header"><div><h2 data-ar="الأجهزة" data-en="Devices">Devices</h2><p data-ar="كمبيوتر / موبايل / تابلت" data-en="Desktop / Mobile / Tablet">Desktop / Mobile / Tablet</p></div><span class="local-tag">LIVE</span></div><div class="panel-body"><div class="donut-wrap"><svg aria-label="Devices donut chart" class="donut" id="device-donut" role="img" viewBox="0 0 180 180"></svg><div class="legend" id="device-legend"></div></div></div></article>
-<article class="panel"><div class="panel-header"><div><h2 data-ar="المتصفحات" data-en="Browsers">Browsers</h2><p data-ar="التوزيع الفعلي للمتصفحات" data-en="Actual browser distribution">Actual browser distribution</p></div><span class="local-tag">LIVE</span></div><div class="panel-body"><div class="bar-list" id="browser-bars"></div></div></article>
-</section>
-<section class="chart-grid">
-<article class="panel">
-<div class="panel-header"><div><h2 data-ar="أحدث الزيارات" data-en="Recent Visits" id="recent-visits-heading">Recent Visits</h2><p data-ar="زيارات فعلية من جميع الأجهزة المتزامنة" data-en="Actual visits from all synced devices">Actual visits from all synced devices</p></div><span class="local-tag">LIVE</span></div>
-<section aria-labelledby="recent-visits-heading" class="panel-body table-wrap" tabindex="0"><table><thead><tr><th data-ar="التاريخ والوقت" data-en="Date &amp; Time">Date &amp; Time</th><th data-ar="المصدر" data-en="Source">Source</th><th data-ar="الدولة" data-en="Country">Country</th><th data-ar="المدينة" data-en="City">City</th><th data-ar="الجهاز" data-en="Device">Device</th><th data-ar="المتصفح" data-en="Browser">Browser</th><th data-ar="نظام التشغيل" data-en="OS">OS</th></tr></thead><tbody id="recent-visits-body"></tbody></table></section>
-</article>
-<article class="panel">
-<div class="panel-header"><div><h2 data-ar="نشاط السيرة الذاتية الأخير" data-en="Recent CV Activity" id="cv-activity-heading">Recent CV Activity</h2><p data-ar="المعاينة والتحميل حدثان منفصلان" data-en="Preview and download are separate events">Preview and download are separate events</p></div><span class="local-tag">LIVE</span></div>
-<section aria-labelledby="cv-activity-heading" class="panel-body table-wrap" tabindex="0"><table><thead><tr><th data-ar="التاريخ والوقت" data-en="Date &amp; Time">Date &amp; Time</th><th data-ar="الحدث" data-en="Event">Event</th><th data-ar="المصدر" data-en="Source">Source</th><th data-ar="الدولة" data-en="Country">Country</th><th data-ar="المدينة" data-en="City">City</th><th data-ar="الجهاز" data-en="Device">Device</th></tr></thead><tbody id="cv-activity-body"></tbody></table></section>
-</article>
-</section>
-<section class="panel">
-<div class="panel-header"><div><h2 data-ar="سجل الأحداث" data-en="Activity Log" id="activity-log-heading">Activity Log</h2><p data-ar="تصفية الأحداث الفعلية" data-en="Filter actual events">Filter actual events</p></div><span class="local-tag">LIVE</span></div>
-<div class="panel-body">
-<div class="analytics-toolbar log-toolbar">
-<div class="filter-group">
-<div class="filter-field filter-toggle"><label class="toggle-label"><input type="checkbox" id="log-region-only"> <span data-ar="مصر والخليج فقط" data-en="Egypt &amp; Gulf only">Egypt &amp; Gulf only</span></label></div>
-<div class="filter-field"><label data-ar="الدولة" data-en="Country" for="log-country">Country</label><select id="log-country"><option data-ar="كل الدول" data-en="All countries" value="">All countries</option></select></div>
-<div class="filter-field"><label data-ar="الحدث" data-en="Event" for="log-event">Event</label><select id="log-event"><option data-ar="كل الأحداث" data-en="All events" value="">All events</option><option data-ar="زيارة الموقع" data-en="Site visit" value="visit">Site visit</option><option data-ar="معاينة CV" data-en="CV preview" value="cv_preview">CV preview</option><option data-ar="تحميل CV" data-en="CV download" value="cv_download">CV download</option><option data-ar="مشاهدة قسم" data-en="Section view" value="section_view">Section view</option><option data-ar="نسخ الإيميل" data-en="Email copied" value="email_copy">Email copied</option></select></div>
-<div class="filter-field"><label data-ar="المصدر" data-en="Source" for="log-source">Source</label><select id="log-source"><option data-ar="كل المصادر" data-en="All sources" value="">All sources</option><option>LinkedIn</option><option>Google</option><option>Direct</option><option>Referral</option><option>Other</option></select></div>
-<div class="filter-field"><label data-ar="بحث" data-en="Search" for="log-search">Search</label><input id="log-search" placeholder="City, browser, section…" type="search"></div>
-</div>
-</div>
-<section aria-labelledby="activity-log-heading" class="table-wrap" tabindex="0"><table><thead><tr><th data-ar="التاريخ والوقت" data-en="Date &amp; Time">Date &amp; Time</th><th data-ar="الحدث" data-en="Event">Event</th><th data-ar="المصدر" data-en="Source">Source</th><th data-ar="الدولة" data-en="Country">Country</th><th data-ar="المدينة" data-en="City">City</th><th data-ar="الجهاز" data-en="Device">Device</th><th data-ar="المتصفح" data-en="Browser">Browser</th><th data-ar="نظام التشغيل" data-en="OS">OS</th><th data-ar="نوع البيانات" data-en="Data Type">Data Type</th></tr></thead><tbody id="activity-log-body"></tbody></table></section>
-<div class="table-footer"><span id="log-count">0 events</span><div><label data-ar="الصفوف" data-en="Rows" for="log-page-size">Rows</label> <select id="log-page-size"><option>10</option><option>25</option><option>50</option></select> <button class="button button-outline" data-ar="السابق" data-en="Previous" id="log-prev" type="button">Previous</button> <button class="button button-outline" data-ar="التالي" data-en="Next" id="log-next" type="button">Next</button></div></div>
-</div>
-</section>
-<p class="analytics-footnote" data-ar="ملاحظة الخصوصية: الدولة والمدينة تقريبيتان من Cloudflare_edge وقد لا تتوفر المدينة أو قد تكون غير دقيقة على بعض الشبكات. لا نخزن IP الخام أو GPS. KV قد يتأخر بضع ثوانٍ، وإرسال الأحداث يحتاج Rate Limiting." data-en="Privacy note: country and city are approximate Cloudflare edge metadata; city may be unavailable or inaccurate on some networks. Raw IP addresses and GPS are not stored. KV may take a few seconds to update; public submission still needs Rate Limiting.">Privacy note: country and city are approximate Cloudflare edge metadata; city may be unavailable or inaccurate on some networks. Raw IP addresses and GPS are not stored. KV may take a few seconds to update; public submission still needs Rate Limiting.</p>
-</div>
-</div>
+<body>
+<main>
+  <div class="ring" aria-hidden="true"></div>
+  <h1>Opening the developer dashboard…</h1>
+  <p>There is one dashboard only, on the Cloudflare host. Forwarding you there.</p>
+  <a href="https://tamerhafezlink-tamer-portfolio.pages.dev/developer-analytics">Open now →</a>
+  <code>tamerhafezlink-tamer-portfolio.pages.dev/developer-analytics</code>
 </main>
-<script src="analytics-core.js"></script>
-<script src="developer-analytics.js"></script>
+<script>location.replace('https://tamerhafezlink-tamer-portfolio.pages.dev/developer-analytics');</script>
 </body>
 </html>
