@@ -315,7 +315,12 @@
           link.click();
           link.remove();
           setTimeout(function () { URL.revokeObjectURL(objectUrl); }, 1500);
-          if (window.PortfolioAnalytics) window.PortfolioAnalytics.logEvent('cv_download', { section: 'cv' });
+          // FIX: mobile double-tap produced two cv_download events in the same
+          // second (same session). One download per session is the real metric.
+          if (window.PortfolioAnalytics && !readSessionFlag('portfolio_cv_download_logged')) {
+            writeSessionFlag('portfolio_cv_download_logged');
+            window.PortfolioAnalytics.logEvent('cv_download', { section: 'cv' });
+          }
           if (status) status.textContent = currentLanguage === 'ar' ? 'تم تجهيز ملف PDF وبدء التحميل.' : 'PDF prepared and download started.';
         } catch (error) {
           if (status) status.textContent = currentLanguage === 'ar'
@@ -457,8 +462,11 @@
             window.PortfolioAnalytics.logEvent('section_view', { section: entry.target.id });
           }
         });
-      }, { threshold: 0.35 });
-      ['profile', 'experience', 'projects', 'expertise', 'credentials', 'contact'].forEach(function (id) {
+      // FIX: tall sections (experience = 6 roles) can never expose 35% of their
+      // height in one viewport, so threshold 0.35 killed every section_view for
+      // them. A small ratio inside a shrunk root fires reliably for any height.
+      }, { threshold: [0, 0.05], rootMargin: '-10% 0px -10% 0px' });
+      ['profile', 'impact', 'experience', 'projects', 'command-center', 'expertise', 'credentials', 'insights', 'contact'].forEach(function (id) {
         const element = document.getElementById(id);
         if (element) observer.observe(element);
       });

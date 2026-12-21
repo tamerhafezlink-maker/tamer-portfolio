@@ -274,13 +274,38 @@
   // published numbers stay free of the owner's own visits.
   // `?internal=1` persists for the whole tab session once used.
   const INTERNAL_KEY = 'tamer_portfolio_internal_v1';
+  const INTERNAL_TTL_DAYS = 180;   // the owner's own devices stay excluded for 6 months
+  const INTERNAL_COOKIE = 'th_internal';
+
+  function readInternalStore() {
+    try {
+      const raw = localStorage.getItem(INTERNAL_KEY);
+      if (!raw) return 0;
+      const stamp = Number(JSON.parse(raw));
+      return Number.isFinite(stamp) ? stamp : 0;
+    } catch (error) { return 0; }
+  }
+
+  function writeInternalStore() {
+    try { localStorage.setItem(INTERNAL_KEY, JSON.stringify(Date.now())); } catch (error) { /* private mode */ }
+    try {
+      document.cookie = INTERNAL_COOKIE + '=1; path=/; max-age=' + (INTERNAL_TTL_DAYS * 86400) + '; SameSite=Lax';
+    } catch (error) { /* cookies blocked */ }
+  }
 
   function isInternalSession() {
     try {
+      // FIX: the owner flag used to live in sessionStorage, so every new tab
+      // started counting the owner as a real visitor again (one visitor was 62%
+      // of all events). It is now persisted for INTERNAL_TTL_DAYS.
       if (safeGet(sessionStorage, INTERNAL_KEY) === '1') return true;
+      if (/(?:^|;\s*)th_internal=1(?:;|$)/.test(document.cookie || '')) return true;
+      const last = readInternalStore();
+      if (last && (Date.now() - last) < INTERNAL_TTL_DAYS * 86400000) return true;
       const params = new URLSearchParams(location.search);
-      if (params.get('internal') === '1') {
+      if (params.get('internal') === '1' || params.get('owner') === '1') {
         safeSet(sessionStorage, INTERNAL_KEY, '1');
+        writeInternalStore();
         return true;
       }
     } catch (error) { /* private mode: treat as public */ }
@@ -292,6 +317,17 @@
 
   function isBotSession() {
     return BOT_UA.test(navigator.userAgent || '');
+  }
+
+  // Where the copy that produced the event lives (pages / github / local / host).
+  function detectSite() {
+    try {
+      const host = String(location.hostname || '').toLowerCase();
+      if (!host || location.protocol === 'file:') return 'local';
+      if (host === 'tamerhafezlink-tamer-portfolio.pages.dev' || /(^|\.)pages\.dev$/.test(host)) return 'pages';
+      if (/(^|\.)github\.io$/.test(host)) return 'github';
+      return host.slice(0, 40);
+    } catch (error) { return 'direct'; }
   }
 
   function logEvent(type, details) {
@@ -312,7 +348,11 @@
       browser: extra.browser || detectBrowser(),
       os: extra.os || detectOS(),
       path: extra.path || location.pathname || 'index.html',
-      section: extra.section || '',
+      // FIX: 1,374 events reached the dashboard with an empty section; a
+      // visible 'unknown' bucket exposes broken wiring instead of hiding it.
+      section: extra.section || 'unknown',
+      // FIX: the client never sent a site label, so 1,374 rows showed site ''.
+      site: extra.site || detectSite(),
       synced: false
     };
     if (isInternalSession()) event.internal = true;
