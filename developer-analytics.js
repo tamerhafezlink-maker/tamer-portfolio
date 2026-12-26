@@ -1115,9 +1115,80 @@
     }
     window.alert(done.join('\n'));
   }
+
+    // ── Purge Alexandria ───────────────────────────────────────────────────
+    // Removes the owner's own visits (city = PURGE_CITY) from this browser AND
+    // from the cloud, in two steps: preview the count, then confirm. Every
+    // other city is untouched — the worker only deletes LOWER(city)=LOWER(?) .
+    var PURGE_CITY = 'Alexandria';
+
+    function purgeCityCloud(token, city, dryRun) {
+      return fetch(API_ORIGIN + '/api/analytics/purge-city', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ city: city, dry_run: dryRun })
+      }).then(function (response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+      });
+    }
+
+    function purgeCityLocal(city) {
+      if (!window.PortfolioAnalytics) return 0;
+      var wanted = String(city || '').toLowerCase();
+      var events = window.PortfolioAnalytics.getEvents();
+      var keep = events.filter(function (event) {
+        return String(event.city || '').toLowerCase() !== wanted;
+      });
+      var cleared = events.length - keep.length;
+      window.PortfolioAnalytics.replaceEvents(keep);
+      return cleared;
+    }
+
+    async function runPurgeCity() {
+      var isAr = language === 'ar';
+      var token = sGet(sessionStorage, TOKEN_KEY);
+      if (!token) {
+        window.alert(isAr ? 'اكتب توكن Cloudflare الإداري الأول.' : 'Enter the Cloudflare admin token first.');
+        return;
+      }
+      var localCount = (window.PortfolioAnalytics ? window.PortfolioAnalytics.getEvents() : [])
+        .filter(function (event) { return String(event.city || '').toLowerCase() === PURGE_CITY.toLowerCase(); }).length;
+
+      var preview = null;
+      try { preview = await purgeCityCloud(token, PURGE_CITY, true); }
+      catch (error) { window.alert((isAr ? 'فشلت المعاينة: ' : 'Preview failed: ') + error.message); return; }
+
+      var cloudCount = preview.matched || 0;
+      var text = (isAr ? 'زيارات مسجّلة من ' : 'Visits logged from ') + PURGE_CITY + (isAr ? ' (دي زياراتك أنت)\n' : ' (these are yours)\n') +
+        (isAr ? 'في هذا المتصفح: ' : 'In this browser: ') + localCount + '\n' +
+        (isAr ? 'في السحابة: ' : 'In the cloud: ') + cloudCount +
+        ' (D1 ' + ((preview.d1 && preview.d1.matched) || 0) + ' · KV ' + ((preview.kv && preview.kv.matched) || 0) + ')\n\n' +
+        (isAr ? 'الحذف نهائي — هل تريد المتابعة؟' : 'Deletion is permanent — continue?');
+      if (!window.confirm(text)) return;
+
+      var localRemoved = purgeCityLocal(PURGE_CITY);
+      var result = null;
+      try { result = await purgeCityCloud(token, PURGE_CITY, false); }
+      catch (error) { window.alert((isAr ? 'فشل الحذف من السحابة: ' : 'Cloud delete failed: ') + error.message); return; }
+
+      window.alert(
+        (isAr ? 'حُذف من هذا المتصفح: ' : 'Removed from this browser: ') + localRemoved + '\n' +
+        (isAr ? 'حُذف من السحابة: ' : 'Removed from the cloud: ') + (result.removed || 0) +
+        ' (D1 ' + ((result.d1 && result.d1.removed) || 0) + ' · KV ' + ((result.kv && result.kv.removed) || 0) + ')\n' +
+        (isAr ? 'باقي في السجل: ' : 'Kept in the log: ') + Math.max(0, cloudCount - (result.removed || 0))
+      );
+      refreshCloud();
+    }
+
     document.getElementById('clear-local').addEventListener('click', async function () {
       await runCleanup();
     });
+    var purgeCityBtn = document.getElementById('purge-city');
+    if (purgeCityBtn) {
+      purgeCityBtn.addEventListener('click', function () { runPurgeCity(); });
+    }
     var regionInput = document.getElementById('log-region-only');
     if (regionInput) {
       regionInput.checked = state.regionOnly;

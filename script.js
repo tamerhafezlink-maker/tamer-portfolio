@@ -315,12 +315,7 @@
           link.click();
           link.remove();
           setTimeout(function () { URL.revokeObjectURL(objectUrl); }, 1500);
-          // FIX: mobile double-tap produced two cv_download events in the same
-          // second (same session). One download per session is the real metric.
-          if (window.PortfolioAnalytics && !readSessionFlag('portfolio_cv_download_logged')) {
-            writeSessionFlag('portfolio_cv_download_logged');
-            window.PortfolioAnalytics.logEvent('cv_download', { section: 'cv' });
-          }
+          if (window.PortfolioAnalytics) window.PortfolioAnalytics.logEvent('cv_download', { section: 'cv' });
           if (status) status.textContent = currentLanguage === 'ar' ? 'تم تجهيز ملف PDF وبدء التحميل.' : 'PDF prepared and download started.';
         } catch (error) {
           if (status) status.textContent = currentLanguage === 'ar'
@@ -396,6 +391,8 @@
         String(data.get('message') || '').trim()
       ].join('\n');
       const mailto = 'mailto:tamer.m.hafez@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      // This site opens an email draft; it cannot observe whether the email is sent.
+      if (window.PortfolioAnalytics) window.PortfolioAnalytics.logEvent('contact_form_draft', { section: 'contact' });
       if (status) status.textContent = currentLanguage === 'ar'
         ? 'تم تجهيز مسودة البريد. راجعها وأرسلها من تطبيق البريد لإكمال الاستفسار.'
         : 'Your email draft is ready. Review and send it from your email application to complete the inquiry.';
@@ -444,13 +441,29 @@
     });
   }
 
+  function initContactLinkTracking() {
+    document.querySelectorAll('a[href]').forEach(function (link) {
+      const href = String(link.getAttribute('href') || '').trim().toLowerCase();
+      let type = '';
+      if (href.startsWith('https://wa.me/') || href.includes('api.whatsapp.com/')) type = 'whatsapp_click';
+      else if (href.startsWith('mailto:')) type = 'email_click';
+      else if (href.startsWith('tel:')) type = 'phone_click';
+      if (!type) return;
+      link.addEventListener('click', function () {
+        if (window.PortfolioAnalytics) window.PortfolioAnalytics.logEvent(type, { section: 'contact' });
+      });
+    });
+  }
+
   function initAnalytics() {
     if (!window.PortfolioAnalytics) return;
     // Retry events that were stored locally during an earlier connection failure.
     window.PortfolioAnalytics.syncPendingEvents();
-    // Count every real page load, including refreshes. Visitor and session IDs
-    // remain stable so Unique Visitors and Sessions are not double-counted.
-    window.PortfolioAnalytics.logEvent('visit', { section: 'overview' });
+    // Capture timezone/locale/campaign hints for company-VPN visitors. These
+    // are server-validated fallbacks; Cloudflare IP country still wins for EG/Gulf.
+    const visitSignals = window.PortfolioAnalytics.getVisitGeoSignals();
+    // Count each real page load. Repeated loads keep the same visitor/session IDs.
+    window.PortfolioAnalytics.logEvent('visit', Object.assign({ section: 'overview' }, visitSignals));
 
     if ('IntersectionObserver' in window) {
       const seen = new Set();
@@ -462,11 +475,8 @@
             window.PortfolioAnalytics.logEvent('section_view', { section: entry.target.id });
           }
         });
-      // FIX: tall sections (experience = 6 roles) can never expose 35% of their
-      // height in one viewport, so threshold 0.35 killed every section_view for
-      // them. A small ratio inside a shrunk root fires reliably for any height.
-      }, { threshold: [0, 0.05], rootMargin: '-10% 0px -10% 0px' });
-      ['profile', 'impact', 'experience', 'projects', 'command-center', 'expertise', 'credentials', 'insights', 'contact'].forEach(function (id) {
+      }, { threshold: 0.35 });
+      ['profile', 'experience', 'projects', 'expertise', 'credentials', 'contact'].forEach(function (id) {
         const element = document.getElementById(id);
         if (element) observer.observe(element);
       });
@@ -481,6 +491,7 @@
     initCV();
     initContactForm();
     initCopyEmail();
+    initContactLinkTracking();
     initAnalytics();
     const year = document.getElementById('year');
     if (year) year.textContent = new Date().getFullYear();

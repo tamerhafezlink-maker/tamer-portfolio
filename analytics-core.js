@@ -7,9 +7,23 @@
   const SESSION_KEY = 'tamer_portfolio_session_id_v1';
   const GEO_KEY = 'tamer_portfolio_geo_country_v1';
   const GEO_TTL_MS = 86400000;
-  const DEFAULT_ENDPOINT = '/api/analytics/events';
+  // The profile is published twice: Cloudflare Pages owns /api, while the
+  // GitHub Pages mirror is static only. A relative path there would 404 and the
+  // visit would be lost, so every non-Pages host posts to the Cloudflare origin
+  // (the worker's CORS allow-list already includes the mirror).
+  const API_ORIGIN = /\.pages\.dev$/.test(location.hostname) ||
+    ['localhost', '127.0.0.1', '0.0.0.0'].includes(location.hostname)
+    ? ''
+    : 'https://tamerhafezlink-tamer-portfolio.pages.dev';
+  const DEFAULT_ENDPOINT = API_ORIGIN + '/api/analytics/events';
   let syncInFlight = null;
   let syncAgain = false;
+  let retryTimer = null;
+  const SEND_TIMEOUT_MS = 8000;
+  const RETRY_BASE_MS = 1500;
+  const RETRY_MAX_MS = 15 * 60 * 1000;
+  const MAX_EVENTS_PER_PASS = 100;
+  const SEND_CONCURRENCY = 4;
 
   function readJSON(key, fallback) {
     try {
@@ -148,6 +162,39 @@
     return /^[A-Z]{2}$/.test(entry.country || '') ? entry.country : '';
   }
 
+  // Collect only lightweight visit context; these are hints for company-VPN
+  // egress, not proof of physical location. The Worker still trusts IP country
+  // whenever Cloudflare places it in Egypt or the Gulf.
+  function getVisitGeoSignals() {
+    let timezone = '';
+    let locale = '';
+    let utmRegion = '';
+    let utmSource = '';
+    let tzOffset = null;
+    try {
+      if (global.Intl && typeof global.Intl.DateTimeFormat === 'function') {
+        timezone = global.Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      }
+    } catch (error) { /* timezone unavailable */ }
+    try {
+      tzOffset = new Date().getTimezoneOffset();
+      if (!Number.isFinite(tzOffset)) tzOffset = null;
+    } catch (error) { tzOffset = null; }
+    try {
+      locale = navigator.language || (navigator.languages && navigator.languages[0]) || '';
+    } catch (error) { locale = ''; }
+    try {
+      const params = new URLSearchParams(location.search);
+      const candidate = params.get('utm_region') || '';
+      const code = candidate.trim().toUpperCase();
+      if (/^[A-Z]{2}$/.test(code) && ['EG', 'SA', 'AE', 'KW', 'QA', 'BH', 'OM'].includes(code)) {
+        utmRegion = code;
+      }
+      utmSource = (params.get('utm_source') || '').trim().slice(0, 64).replace(/[^A-Za-z0-9 ._-]/g, '');
+    } catch (error) { /* malformed URL context */ }
+    return { timezone: timezone, tzOffset: tzOffset, locale: locale, utmRegion: utmRegion, utmSource: utmSource };
+  }
+
   // Best-effort country enrichment from Cloudflare's own same-origin trace:
   // /cdn-cgi/trace answers loc=XX without any third-party request, so the IP
   // never leaves Cloudflare. Local servers and file:// keep "Not collected".
@@ -177,41 +224,98 @@
       .catch(function () { /* offline or blocked: keep "Not collected" */ });
   }
 
-  function markSynced(event) {
-    event.synced = true;
-    event.syncedAt = new Date().toISOString();
-    const events = getEvents();
-    const stored = events.find(function (candidate) { return candidate.id === event.id; });
-    if (stored) {
-      stored.synced = true;
-      stored.syncedAt = event.syncedAt;
-      saveEvents(events);
-    }
+  function notifyDelivery(event) {
+    global.dispatchEvent(new CustomEvent('portfolio-analytics-sync', {
+      detail: {
+        id: event.id,
+        type: event.type,
+        status: event.syncStatus || (event.synced ? 'synced' : 'pending'),
+        attempts: event.attempts || 0,
+        httpStatus: event.lastHttpStatus || null,
+        error: event.lastSyncError || ''
+      }
+    }));
   }
 
-  // An event that must never be sent is flagged once, so the dashboard can say
-  // "local by design" instead of implying the sync failed.
-  function markLocalOnly(event) {
-    event.localOnly = true;
+  function updateStoredEvent(event, updates) {
     const events = getEvents();
     const stored = events.find(function (candidate) { return candidate.id === event.id; });
-    if (stored && !stored.localOnly) {
-      stored.localOnly = true;
-      saveEvents(events);
-    }
+    if (!stored) return;
+    Object.assign(stored, updates);
+    Object.assign(event, updates);
+    saveEvents(events);
+    notifyDelivery(event);
+  }
+
+  function markSynced(event, response) {
+    updateStoredEvent(event, {
+      synced: true,
+      deliveryVerified: true,
+      syncStatus: 'synced',
+      syncedAt: new Date().toISOString(),
+      lastHttpStatus: response.status,
+      lastSyncError: '',
+      nextAttemptAt: null,
+      terminalFailure: false
+    });
+  }
+
+  // Explicit server-side exclusions (bots, internal traffic, or an optional
+  // country rule) are terminal, but are kept distinct from delivery failures.
+  function markFiltered(event, payload, response) {
+    updateStoredEvent(event, {
+      localOnly: true,
+      syncStatus: 'filtered',
+      filterReason: String(payload.reason || 'server_filter').slice(0, 40),
+      lastHttpStatus: response.status,
+      lastSyncError: '',
+      nextAttemptAt: null
+    });
+  }
+
+  // Owner's own visits and obvious bots are never sent to the cloud.
+  function markLocalOnly(event) {
+    updateStoredEvent(event, { localOnly: true, syncStatus: 'local_only', nextAttemptAt: null });
+  }
+
+  function markRejected(event, status, reason) {
+    updateStoredEvent(event, {
+      syncStatus: 'rejected',
+      terminalFailure: true,
+      lastHttpStatus: status || null,
+      lastSyncError: reason,
+      nextAttemptAt: null
+    });
+  }
+
+  function retryDelay(attempt) {
+    const exponent = Math.min(Math.max(attempt - 1, 0), 10);
+    const base = Math.min(RETRY_MAX_MS, RETRY_BASE_MS * Math.pow(2, exponent));
+    return Math.round(base * (0.8 + Math.random() * 0.4));
+  }
+
+  function markRetry(event, status, reason) {
+    const attempts = (Number(event.attempts) || 0) + 1;
+    const delay = retryDelay(attempts);
+    updateStoredEvent(event, {
+      synced: false,
+      syncStatus: 'retrying',
+      attempts: attempts,
+      lastAttemptAt: new Date().toISOString(),
+      lastHttpStatus: status || null,
+      lastSyncError: String(reason || 'network_error').slice(0, 80),
+      nextAttemptAt: Date.now() + delay
+    });
   }
 
   async function sendEvent(event) {
-    if (!remoteEnabled() || event.synced) return false;
-    // Owner's own visits and obvious bots stay local: they must never reach the
-    // cloud. The event is marked localOnly so it leaves the pending queue for
-    // good instead of being retried and shown as "LOCAL" on every reload.
-    if (event.internal === true || event.localOnly === true || isBotSession()) {
+    if (!remoteEnabled() || event.synced || event.localOnly || event.terminalFailure) return false;
+    if (event.internal === true || isBotSession()) {
       markLocalOnly(event);
       return false;
     }
     const controller = new AbortController();
-    const timeout = setTimeout(function () { controller.abort(); }, 8000);
+    const timeout = setTimeout(function () { controller.abort(); }, SEND_TIMEOUT_MS);
     try {
       const response = await fetch(endpoint(), {
         method: 'POST',
@@ -222,48 +326,117 @@
         body: JSON.stringify(event),
         signal: controller.signal
       });
-      if (!response.ok) return false;
-      markSynced(event);
-      return true;
+      let payload = null;
+      try { payload = await response.json(); } catch (error) { /* malformed response is not proof of storage */ }
+
+      // An HTTP 2xx alone is insufficient: require the Worker to confirm this
+      // exact event ID and a known storage/duplicate outcome before marking it
+      // delivered. Replaying the same ID is idempotent on the Worker.
+      const confirmed = Boolean(payload && payload.ok === true && payload.id === event.id);
+      if (confirmed && payload.filtered === true) {
+        markFiltered(event, payload, response);
+        return false;
+      }
+      if (confirmed && (payload.stored === 'd1' || payload.stored === 'kv' || payload.duplicate === true)) {
+        markSynced(event, response);
+        return true;
+      }
+      if (response.ok || response.status === 408 || response.status === 425 || response.status === 429 || response.status >= 500) {
+        markRetry(event, response.status, confirmed ? 'unrecognized_storage_result' : 'unconfirmed_response');
+        return false;
+      }
+      markRejected(event, response.status, 'http_' + response.status);
+      return false;
     } catch (error) {
+      markRetry(event, null, error && error.name === 'AbortError' ? 'timeout' : 'network_error');
       return false;
     } finally {
       clearTimeout(timeout);
     }
   }
 
+  function scheduleNextRetry() {
+    if (retryTimer) clearTimeout(retryTimer);
+    retryTimer = null;
+    if (!remoteEnabled()) return;
+    const pending = getEvents().filter(function (event) {
+      return !event.synced && !event.localOnly && !event.terminalFailure;
+    });
+    if (!pending.length) return;
+    const now = Date.now();
+    const nextAt = Math.min.apply(null, pending.map(function (event) {
+      return Number(event.nextAttemptAt) || now;
+    }));
+    retryTimer = setTimeout(function () {
+      retryTimer = null;
+      syncPendingEvents();
+    }, Math.max(25, nextAt - now));
+  }
+
+  // A final best-effort flush for rapid tab closes/app-browser navigations.
+  // A beacon has no response channel, so events remain pending until fetch later
+  // confirms the same event ID; the Worker's idempotency key absorbs duplicates.
+  function sendFinalBeacon() {
+    if (!remoteEnabled() || !global.navigator || typeof global.navigator.sendBeacon !== 'function') return;
+    if (isBotSession()) return;
+    let budget = 0;
+    const pending = getEvents().filter(function (event) {
+      return !event.synced && !event.localOnly && !event.terminalFailure && event.internal !== true;
+    }).sort(function (left, right) {
+      return new Date(right.timestamp).getTime() - new Date(left.timestamp).getTime();
+    }).slice(0, 8);
+    pending.forEach(function (event) {
+      try {
+        const body = JSON.stringify(event);
+        const bytes = new Blob([body], { type: 'application/json' }).size;
+        if (bytes > 8192 || budget + bytes > 48000) return;
+        if (global.navigator.sendBeacon(endpoint(), new Blob([body], { type: 'application/json' }))) budget += bytes;
+      } catch (error) { /* keep the event queued for the next page load */ }
+    });
+  }
+
+  global.addEventListener('pagehide', sendFinalBeacon);
+
   function syncPendingEvents() {
     if (!remoteEnabled()) return Promise.resolve(false);
-    // A run already in flight took its pending list BEFORE this call, so the
-    // event that just arrived would be missed and stay unsent until the next
-    // page load. Remember that another run is due and start it when the
-    // current one finishes.
+    if (retryTimer) {
+      clearTimeout(retryTimer);
+      retryTimer = null;
+    }
+    // If a send pass is already running, ask it to take another snapshot once
+    // the current batch finishes; this covers events created during a retry.
     if (syncInFlight) {
       syncAgain = true;
       return syncInFlight;
     }
     syncInFlight = (async function () {
       let synced = 0;
-      let again = true;
-      while (again) {
-        again = false;
-        const pending = getEvents().filter(function (event) { return !event.synced; }).slice(-100);
-        for (const event of pending) {
-          if (await sendEvent(event)) synced += 1;
+      do {
+        syncAgain = false;
+        const now = Date.now();
+        const pending = getEvents().filter(function (event) {
+          return !event.synced && !event.localOnly && !event.terminalFailure
+            && (!Number(event.nextAttemptAt) || Number(event.nextAttemptAt) <= now);
+        }).sort(function (left, right) {
+          // Send fresh events before old backlog so the current visit is not
+          // held behind a long queue of earlier retries.
+          return new Date(right.timestamp).getTime() - new Date(left.timestamp).getTime();
+        }).slice(0, MAX_EVENTS_PER_PASS);
+        for (let index = 0; index < pending.length; index += SEND_CONCURRENCY) {
+          const results = await Promise.all(pending.slice(index, index + SEND_CONCURRENCY).map(sendEvent));
+          synced += results.filter(Boolean).length;
         }
-        // logEvent() during this pass flagged another run.
-        if (syncAgain) {
-          syncAgain = false;
-          again = true;
-        }
-      }
+      } while (syncAgain);
       return synced > 0;
     })().finally(function () {
       syncInFlight = null;
-      // An event arrived in the tiny gap after the last pass: run once more.
       if (syncAgain) {
         syncAgain = false;
         setTimeout(syncPendingEvents, 0);
+      } else {
+        // Retry 5xx/network failures automatically while the page remains
+        // open; future page loads also resume the persisted queue.
+        scheduleNextRetry();
       }
     });
     return syncInFlight;
@@ -274,38 +447,13 @@
   // published numbers stay free of the owner's own visits.
   // `?internal=1` persists for the whole tab session once used.
   const INTERNAL_KEY = 'tamer_portfolio_internal_v1';
-  const INTERNAL_TTL_DAYS = 180;   // the owner's own devices stay excluded for 6 months
-  const INTERNAL_COOKIE = 'th_internal';
-
-  function readInternalStore() {
-    try {
-      const raw = localStorage.getItem(INTERNAL_KEY);
-      if (!raw) return 0;
-      const stamp = Number(JSON.parse(raw));
-      return Number.isFinite(stamp) ? stamp : 0;
-    } catch (error) { return 0; }
-  }
-
-  function writeInternalStore() {
-    try { localStorage.setItem(INTERNAL_KEY, JSON.stringify(Date.now())); } catch (error) { /* private mode */ }
-    try {
-      document.cookie = INTERNAL_COOKIE + '=1; path=/; max-age=' + (INTERNAL_TTL_DAYS * 86400) + '; SameSite=Lax';
-    } catch (error) { /* cookies blocked */ }
-  }
 
   function isInternalSession() {
     try {
-      // FIX: the owner flag used to live in sessionStorage, so every new tab
-      // started counting the owner as a real visitor again (one visitor was 62%
-      // of all events). It is now persisted for INTERNAL_TTL_DAYS.
       if (safeGet(sessionStorage, INTERNAL_KEY) === '1') return true;
-      if (/(?:^|;\s*)th_internal=1(?:;|$)/.test(document.cookie || '')) return true;
-      const last = readInternalStore();
-      if (last && (Date.now() - last) < INTERNAL_TTL_DAYS * 86400000) return true;
       const params = new URLSearchParams(location.search);
-      if (params.get('internal') === '1' || params.get('owner') === '1') {
+      if (params.get('internal') === '1') {
         safeSet(sessionStorage, INTERNAL_KEY, '1');
-        writeInternalStore();
         return true;
       }
     } catch (error) { /* private mode: treat as public */ }
@@ -317,17 +465,6 @@
 
   function isBotSession() {
     return BOT_UA.test(navigator.userAgent || '');
-  }
-
-  // Where the copy that produced the event lives (pages / github / local / host).
-  function detectSite() {
-    try {
-      const host = String(location.hostname || '').toLowerCase();
-      if (!host || location.protocol === 'file:') return 'local';
-      if (host === 'tamerhafezlink-tamer-portfolio.pages.dev' || /(^|\.)pages\.dev$/.test(host)) return 'pages';
-      if (/(^|\.)github\.io$/.test(host)) return 'github';
-      return host.slice(0, 40);
-    } catch (error) { return 'direct'; }
   }
 
   function logEvent(type, details) {
@@ -348,13 +485,17 @@
       browser: extra.browser || detectBrowser(),
       os: extra.os || detectOS(),
       path: extra.path || location.pathname || 'index.html',
-      // FIX: 1,374 events reached the dashboard with an empty section; a
-      // visible 'unknown' bucket exposes broken wiring instead of hiding it.
-      section: extra.section || 'unknown',
-      // FIX: the client never sent a site label, so 1,374 rows showed site ''.
-      site: extra.site || detectSite(),
+      section: extra.section || '',
       synced: false
     };
+    if (type === 'visit') {
+      const visitSignals = getVisitGeoSignals();
+      event.timezone = typeof extra.timezone === 'string' ? extra.timezone : visitSignals.timezone;
+      event.tzOffset = Number.isFinite(extra.tzOffset) ? extra.tzOffset : visitSignals.tzOffset;
+      event.locale = typeof extra.locale === 'string' ? extra.locale : visitSignals.locale;
+      event.utmRegion = typeof extra.utmRegion === 'string' ? extra.utmRegion : visitSignals.utmRegion;
+      event.utmSource = typeof extra.utmSource === 'string' ? extra.utmSource : visitSignals.utmSource;
+    }
     if (isInternalSession()) event.internal = true;
     const events = getEvents();
     events.push(event);
@@ -399,6 +540,26 @@
     return { visits: visits.length, unique: unique, sessions: sessions, previews: previews, downloads: downloads, conversion: visits.length ? downloads / visits.length * 100 : 0 };
   }
 
+  function getDeliverySummary() {
+    const events = getEvents();
+    return {
+      confirmed: events.filter(function (event) { return event.deliveryVerified === true; }).length,
+      legacyUnverified: events.filter(function (event) { return event.synced === true && event.deliveryVerified !== true; }).length,
+      pending: events.filter(function (event) { return !event.synced && !event.localOnly && !event.terminalFailure; }).length,
+      retrying: events.filter(function (event) { return event.syncStatus === 'retrying'; }).length,
+      rejected: events.filter(function (event) { return event.terminalFailure === true; }).length,
+      filtered: events.filter(function (event) { return event.syncStatus === 'filtered'; }).length
+    };
+  }
+
+  // Retry immediately when connectivity returns or a suspended tab becomes
+  // visible again. Timed exponential backoff remains the normal retry path.
+  global.addEventListener('online', syncPendingEvents);
+  global.addEventListener('pageshow', syncPendingEvents);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') syncPendingEvents();
+  });
+
   // Warm the geo cache as soon as the module loads on a real deployment.
   warmGeoCountry();
 
@@ -412,10 +573,12 @@
     startOfDay: startOfDay,
     getVisitorId: getVisitorId,
     getSessionId: getSessionId,
+    getVisitGeoSignals: getVisitGeoSignals,
     isRemoteEnabled: remoteEnabled,
     syncPendingEvents: syncPendingEvents,
+    getDeliverySummary: getDeliverySummary,
     isInternalSession: isInternalSession,
     isBotSession: isBotSession,
-    getPendingEvents: function () { return getEvents().filter(function (event) { return !event.synced && event.localOnly !== true; }); }
+    getPendingEvents: function () { return getEvents().filter(function (event) { return !event.synced && event.localOnly !== true && event.terminalFailure !== true; }); }
   };
 })(window);

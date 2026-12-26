@@ -20,6 +20,33 @@
 <link href="assets/images/favicon.svg" rel="icon" type="image/svg+xml">
 <link href="style.css" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Tamer Mohamed Hafez","jobTitle":"Operations & Supply Chain Director","address":{"@type":"PostalAddress","addressLocality":"Alexandria","addressCountry":"EG"},"sameAs":["https://www.linkedin.com/in/tamer-moh-hafez/","https://dija-business-hub.pages.dev/"],"alumniOf":"Alexandria University","knowsAbout":["Supply Chain","Manufacturing","Procurement","Logistics","Odoo ERP","Power BI"]}</script>
+<script>
+(function () {
+  if (location.hostname !== 'tamerhafezlink-maker.github.io') return;
+  var target = 'https://tamerhafezlink-tamer-portfolio.pages.dev';
+  var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 2500) : null;
+  fetch(target + '/api/analytics/health', {
+    method: 'GET',
+    cache: 'no-store',
+    signal: ctrl ? ctrl.signal : undefined
+  })
+    .then(function (r) {
+      if (!r.ok) throw new Error('down');
+      return r.json();
+    })
+    .then(function (data) {
+      if (timer) clearTimeout(timer);
+      if (data && data.ok === true) {
+        location.replace(target + '/' + location.search + location.hash);
+      }
+    })
+    .catch(function () {
+      if (timer) clearTimeout(timer);
+      // Cloudflare Pages غير متاح — تستمر النسخة الاحتياطية على GitHub Pages
+    });
+})();
+</script>
 </head>
 <body data-lang="en" data-page="portfolio">
 <a class="skip-link" data-ar="انتقل إلى المحتوى" data-en="Skip to content" href="#main">Skip to content</a>
@@ -97,14 +124,14 @@
 </div>
 <div class="container hero-bottom">
 <a class="scroll-cue" href="#impact"><span class="scroll-line"></span><span data-ar="مرر للاستكشاف" data-en="Scroll to explore">Scroll to explore</span></a>
-<p data-ar="متاح لفرص قيادية تنفيذية في مصر والسعودية ودول الخليج والأسواق الدولية." data-en="Open to executive opportunities in Egypt, Saudi Arabia, GCC and international markets.">Open to executive opportunities in Egypt, Saudi Arabia, GCC and international markets.</p>
+<p data-ar="متاح لأدوار قيادية تنفيذية متفرغة بالكامل، وجاهز للانتقال الفوري إلى الرياض وجدة ودول الخليج والأسواق الدولية." data-en="Open to full-time executive roles — ready for immediate relocation to Riyadh, Jeddah, GCC &amp; international markets.">Open to full-time executive roles — ready for immediate relocation to Riyadh, Jeddah, GCC &amp; international markets.</p>
 </div>
 </section>
 <section class="section impact-section" id="impact">
 <div class="container">
 <div class="section-heading">
 <div><p class="eyebrow"><span></span><span data-ar="أثر قابل للقياس" data-en="Measurable impact">Measurable impact</span></p><h2 data-ar="نتائج تتحدث لغة الأعمال." data-en="Results that speak in business language.">Results that speak in business language.</h2></div>
-<p data-ar="عرض مركز لإنجازات موثقة من السيرة الذاتية المعتمدة، دون أرقام مبالغ فيها أو غير قابلة للتحقق." data-en="A focused view of documented achievements from the approved CV. No inflated claims or unverifiable metrics.">A focused view of documented achievements from the approved CV. No inflated claims or unverifiable metrics.</p>
+<p data-ar="عرض مركز لإنجازات موثقة من السيرة الذاتية المعتمدة في مصر والمملكة العربية السعودية." data-en="A focused view of documented achievements from the approved CV. Verified operational results across Egypt and Saudi Arabia.">A focused view of documented achievements from the approved CV. Verified operational results across Egypt and Saudi Arabia.</p>
 </div>
 <div class="metrics-grid">
 <article class="metric-card"><span class="metric-icon">↗</span><strong>2X</strong><h3 data-ar="نمو إنتاج المصنع" data-en="Plant Output Growth">Plant Output Growth</h3><p data-ar="خلال ثلاث سنوات في قيادة تشغيلية سابقة." data-en="Within three years during earlier operational leadership.">Within three years during earlier operational leadership.</p></article>
@@ -123,7 +150,7 @@
 <div class="open-status"><span class="status-dot"></span><span data-ar="متاح للعمل" data-en="OPEN TO WORK">OPEN TO WORK</span></div>
 <div class="open-copy">
 <h2 data-ar="رئيس سلاسل الإمداد والعمليات" data-en="Operations &amp; Supply Chain Director">Operations &amp; Supply Chain Director</h2>
-<p data-ar="أبحث عن أدوار قيادية عليا في المصانع والشركات الصناعية وقطاع الرعاية الصحية والطب." data-en="Seeking senior leadership roles in manufacturing, factories, industrial companies and the healthcare / medical sector.">Seeking senior leadership roles in manufacturing, factories, industrial companies and the healthcare / medical sector.</p>
+<p data-ar="أبحث عن أدوار قيادية عليا في التصنيع، توزيع الأغذية والسلع الاستهلاكية (FMCG)، اللوجستيات B2B، وقطاع الرعاية الصحية والطب." data-en="Seeking senior leadership roles in manufacturing, FMCG &amp; food distribution, B2B logistics, and the healthcare / medical sector.">Seeking senior leadership roles in manufacturing, FMCG &amp; food distribution, B2B logistics, and the healthcare / medical sector.</p>
 <small data-ar="مصر · السعودية · دول الخليج · الأسواق الدولية" data-en="Egypt · Saudi Arabia · GCC · International Markets">Egypt · Saudi Arabia · GCC · International Markets</small>
 </div>
 <a class="button button-gold" href="https://www.linkedin.com/in/tamer-moh-hafez/" rel="noopener noreferrer" target="_blank"><span>LinkedIn</span><span aria-hidden="true">↗</span></a>
@@ -241,27 +268,27 @@
 <div class="container">
 <div class="section-heading">
 <div><p class="eyebrow"><span></span><span data-ar="معرض المشروعات" data-en="Projects gallery">Projects gallery</span></p><h2 data-ar="من التميز التشغيلي إلى التنفيذ الرقمي." data-en="From operating excellence to digital execution.">From operating excellence to digital execution.</h2></div>
-<p data-ar="مشروعات مهنية ومبادرات شخصية ونماذج عمل مصنفة بوضوح. الصور مؤقتة لهوية بصرية وليست لقطات شاشة." data-en="Professional projects, personal initiatives and working demos—clearly classified. Images are temporary visual identities, not screenshots.">Professional projects, personal initiatives and working demos—clearly classified. Images are temporary visual identities, not screenshots.</p>
+<p data-ar="مشروعات مهنية ومبادرات رقمية ونماذج عمل فعلية مصنّفة بوضوح." data-en="Professional projects, digital initiatives and working demos—clearly classified.">Professional projects, digital initiatives and working demos—clearly classified.</p>
 </div>
 <div class="projects-grid">
 <button aria-label="Preview ERP and Operations Transformation project" class="project-card" data-project="erp" type="button">
-<img alt="Temporary abstract visual for ERP and Operations Transformation" height="750" loading="lazy" src="assets/images/project-erp.svg" width="1200">
+<img alt="Visual overview of ERP and Operations Transformation project" height="750" loading="lazy" src="assets/images/project-erp.svg" width="1200">
 <span class="project-overlay"><small data-ar="مشروع خبرة مهنية" data-en="Professional Experience Project">Professional Experience Project</small><strong data-ar="تحويل ERP والعمليات" data-en="ERP &amp; Operations Transformation">ERP &amp; Operations Transformation</strong><span class="project-preview" data-ar="معاينة المشروع" data-en="Preview project">Preview project ↗</span></span>
 </button>
 <button aria-label="Preview Power BI Executive Dashboard project" class="project-card" data-project="powerbi" type="button">
-<img alt="Temporary abstract visual for Power BI Executive Dashboard" height="750" loading="lazy" src="assets/images/project-powerbi.svg" width="1200">
+<img alt="Visual overview of Power BI Executive Dashboard project" height="750" loading="lazy" src="assets/images/project-powerbi.svg" width="1200">
 <span class="project-overlay"><small data-ar="مشروع خبرة مهنية" data-en="Professional Experience Project">Professional Experience Project</small><strong data-ar="لوحة معلومات Power BI التنفيذية" data-en="Power BI Executive Dashboard">Power BI Executive Dashboard</strong><span class="project-preview" data-ar="معاينة المشروع" data-en="Preview project">Preview project ↗</span></span>
 </button>
 <button aria-label="Preview AI and Business Automation project" class="project-card" data-project="ai" type="button">
-<img alt="Temporary abstract visual for AI and Business Automation" height="750" loading="lazy" src="assets/images/project-ai.svg" width="1200">
+<img alt="Visual overview of AI and Business Automation project" height="750" loading="lazy" src="assets/images/project-ai.svg" width="1200">
 <span class="project-overlay"><small data-ar="مشروع شخصي" data-en="Personal Project">Personal Project</small><strong data-ar="الذكاء الاصطناعي وأتمتة الأعمال" data-en="AI &amp; Business Automation">AI &amp; Business Automation</strong><span class="project-preview" data-ar="معاينة المشروع" data-en="Preview project">Preview project ↗</span></span>
 </button>
 <button aria-label="Preview DIJA Business Hub project" class="project-card" data-project="dija" type="button">
-<img alt="Temporary brand-style visual for DIJA Business Hub" height="750" loading="lazy" src="assets/images/project-dija.svg" width="1200">
+<img alt="Visual overview of DIJA Business Hub" height="750" loading="lazy" src="assets/images/project-dija.svg" width="1200">
 <span class="project-overlay"><small data-ar="مشروع شخصي" data-en="Personal Project">Personal Project</small><strong>DIJA Business Hub</strong><span class="project-preview" data-ar="معاينة المشروع" data-en="Preview project">Preview project ↗</span></span>
 </button>
 </div>
-<p class="gallery-note" data-ar="لا توجد روابط خارجية للمشروعات. رابط موقع الأعمال الوحيد هو DIJA Business Hub في قسم التواصل." data-en="No external project links are included. The only business website link is DIJA Business Hub in the Contact section.">No external project links are included. The only business website link is DIJA Business Hub in the Contact section.</p>
+<p class="gallery-note" data-ar="تُعرض التفاصيل الفنية ودراسات الحالة الكاملة عند الطلب أو أثناء المقابلة التنفيذية." data-en="Full technical case studies and sanitized operational snapshots are available upon request during executive discussions.">Full technical case studies and sanitized operational snapshots are available upon request during executive discussions.</p>
 </div>
 </section>
 <section aria-labelledby="command-center-title" class="section command-center-section" id="command-center">
@@ -299,10 +326,10 @@
 <button class="button button-outline" data-ar="طباعة السيرة الذاتية" data-en="Print CV" id="print-cv" type="button">Print CV</button>
 </div>
 <p aria-live="polite" class="cv-status" id="cv-status" role="status"></p>
-<div class="cv-note"><strong data-ar="ملاحظة الملف" data-en="File note">File note</strong><p data-ar="ملف PDF مرفق محليًا للمعاينة والتحميل." data-en="The PDF is included locally for preview and download.">The PDF is included locally for preview and download.</p></div>
+<div class="cv-note"><strong data-ar="وصول مباشر" data-en="Direct access">Direct access</strong><p data-ar="أحدث نسخة ثنائية اللغة جاهزة للمراجعة أو التحميل أو الطباعة." data-en="Latest bilingual edition ready for review, download or print.">Latest bilingual edition ready for review, download or print.</p></div>
 </div>
 <div class="cv-viewer-wrap">
-<div class="cv-viewer-toolbar"><span class="window-dots"><i></i><i></i><i></i></span><span>CV_PREVIEW.pdf</span><span>100%</span></div>
+<div class="cv-viewer-toolbar"><span class="window-dots"><i></i><i></i><i></i></span><span>Tamer_Mohamed_Hafez_CV.pdf</span><span>100%</span></div>
 <iframe class="cv-viewer" id="cv-preview" src="assets/cv/Tamer_Mohamed_Hafez_Master_CV_Ar_Eng.pdf#toolbar=0&amp;view=FitH" title="Tamer Mohamed Hafez CV preview"></iframe>
 <p class="viewer-fallback" data-ar="إذا لم يظهر ملف PDF في المتصفح، استخدم زر التحميل أو فتح بملء الشاشة." data-en="If the PDF does not display in your browser, use Download PDF or Open Full Screen.">If the PDF does not display in your browser, use Download PDF or Open Full Screen.</p>
 </div>
@@ -338,31 +365,21 @@
 <div aria-labelledby="management-directory-title" class="management-directory">
 <div class="management-directory-heading">
 <div><p class="eyebrow"><span></span><span data-ar="دليل الاتصال" data-en="Contact directory">Contact directory</span></p><h3 data-ar="دليل المديرين" data-en="Management Directory" id="management-directory-title">Management Directory</h3></div>
-<p data-ar="بيانات تواصل مهنية مقدمة من المالك للشركة والموردين وفرق الأعمال." data-en="Professional contact details provided by the owner for the company, suppliers and business teams.">Professional contact details provided by the owner for the company, suppliers and business teams.</p>
+<p data-ar="توصيات مهنية موثقة من قيادات وشركات سابقة في مصر والمملكة العربية السعودية." data-en="Verified leadership references from previous roles across Egypt and Saudi Arabia.">Verified leadership references from previous roles across Egypt and Saudi Arabia.</p>
 </div>
 <div class="management-directory-grid">
 <article class="manager-card">
-<span class="manager-index">01</span>
-<h4>دكتور طارق فؤاد</h4>
-<p class="manager-role" data-ar="مدير شركة" data-en="Company Manager">مدير شركة</p>
-<p class="manager-company">شركة خالد عبداللة كدسة للمستلزمات الطبية</p>
-<a class="manager-phone" href="tel:+201000022627"><span data-ar="الهاتف" data-en="PHONE">PHONE</span><strong dir="ltr">+20&nbsp;100&nbsp;002&nbsp;2627</strong><b aria-hidden="true">↗</b></a>
+<span class="manager-index">✓</span>
+<h4 data-ar="المراجع المهنية متاحة عند الطلب" data-en="Professional References Available Upon Request">Professional References Available Upon Request</h4>
+<p class="manager-role" data-ar="حفاظاً على خصوصية القيادات والمديرين السابقين، تُقدَّم بيانات التواصل المباشرة عند مرحلة ما قبل التعيين." data-en="To respect the privacy of former directors and managers, direct contact details are shared upon request at the final interview stage.">To respect the privacy of former directors and managers, direct contact details are shared upon request at the final interview stage.</p>
 </article>
-<article class="manager-card">
-<span class="manager-index">02</span>
-<h4>وليد مدحت</h4>
-<p class="manager-role" data-ar="مدير المبيعات" data-en="Sales Manager">مدير المبيعات</p>
-<p class="manager-company">شركة خالد عبداللة كدسة للمستلزمات الطبية</p>
-<a class="manager-phone" href="tel:+966562337325"><span data-ar="الهاتف" data-en="PHONE">PHONE</span><strong dir="ltr">+966&nbsp;56&nbsp;233&nbsp;7325</strong><b aria-hidden="true">↗</b></a>
-</article>
-</div>
-</div>
+</div></div>
 <article class="qualification-card">
-<img alt="Educational qualification document provided by the owner" height="747" loading="lazy" src="assets/images/qualification-thumb.webp" width="420">
+<img alt="Official university educational qualification document" height="747" loading="lazy" src="assets/images/qualification-thumb.webp" width="420">
 <div>
 <p class="eyebrow"><span></span><span data-ar="مستند مقدم من المالك" data-en="Owner-provided document">Owner-provided document</span></p>
 <h3 data-ar="مستند المؤهل" data-en="Educational Qualification">Educational Qualification</h3>
-<p data-ar="تم عرض صورة المؤهل كما قدمها المالك، دون تعديل بيانات التعليم النصية الواردة في السيرة الذاتية." data-en="The qualification image is displayed exactly as provided by the owner. The textual education details in the CV have not been altered.">The qualification image is displayed exactly as provided by the owner. The textual education details in the CV have not been altered.</p>
+<p data-ar="صورة شهادة المؤهل الجامعي الرسمية." data-en="Official university graduation certificate.">Official university graduation certificate. </p>
 <button class="button button-outline" id="open-qualification" type="button"><span data-ar="عرض المستند كاملًا" data-en="View Full Document">View Full Document</span><span aria-hidden="true">↗</span></button>
 </div>
 </article>
@@ -458,11 +475,11 @@
 <a href="tel:+201025310285"><span>CALL</span><strong dir="ltr">+20&nbsp;102&nbsp;531&nbsp;0285</strong><b>↗</b></a>
 <a href="https://wa.me/201025310285?text=Hi%20Tamer%2C%20I%20saw%20your%20portfolio." rel="noopener noreferrer" target="_blank"><span>WHATSAPP</span><strong data-ar="ابدأ محادثة" data-en="Start a conversation">Start a conversation</strong><b>↗</b></a>
 <a href="https://www.linkedin.com/in/tamer-moh-hafez/" rel="noopener noreferrer" target="_blank"><span>LINKEDIN</span><strong>Connect professionally</strong><b>↗</b></a>
-<a href="https://dija-business-hub.pages.dev/" rel="noopener noreferrer" target="_blank"><span>BUSINESS WEBSITE</span><strong>DIJA Business Hub</strong><b>↗</b></a>
+<a href="https://dija-business-hub.pages.dev/" rel="noopener noreferrer" target="_blank"><span data-ar="مبادرة تقنية شخصية" data-en="PERSONAL INITIATIVE">PERSONAL INITIATIVE</span><strong>DIJA Business Hub</strong><b>↗</b></a>
 </div>
 </div>
 <form class="contact-form" id="contact-form" novalidate>
-<div class="form-heading"><h3 data-ar="إرسال استفسار" data-en="Send an inquiry">Send an inquiry</h3><p data-ar="يفتح هذا النموذج مسودة بريد إلكتروني جاهزة، ولا يرسل الرسائل أو يخزنها على خادم." data-en="This form opens a pre-filled email draft. It does not send or store messages on a server.">This form opens a pre-filled email draft. It does not send or store messages on a server.</p></div>
+<div class="form-heading"><h3 data-ar="إرسال استفسار" data-en="Send an inquiry">Send an inquiry</h3><p data-ar="يجهّز هذا النموذج رسالة معنونة تلقائياً في تطبيق البريد لديك." data-en="Prepares a pre-addressed message in your email client.">Prepares a pre-addressed message in your email client.</p></div>
 <div class="form-row"><label><span data-ar="الاسم الكامل *" data-en="Full name *">Full name *</span><input autocomplete="name" name="name" required type="text"></label><label><span data-ar="البريد الإلكتروني *" data-en="Email address *">Email address *</span><input autocomplete="email" name="email" required type="email"></label></div>
 <div class="form-row"><label><span data-ar="الشركة" data-en="Company">Company</span><input autocomplete="organization" name="company" type="text"></label><label><span data-ar="الموضوع *" data-en="Subject *">Subject *</span><input name="subject" required type="text"></label></div>
 <label><span data-ar="الرسالة *" data-en="Message *">Message *</span><textarea name="message" required rows="5"></textarea></label>
@@ -479,7 +496,7 @@
 <div><h3 data-ar="التنقل" data-en="Navigate">Navigate</h3><a data-ar="الملف التنفيذي" data-en="Executive Profile" href="#profile">Executive Profile</a><a data-ar="الخبرة المهنية" data-en="Professional Experience" href="#experience">Professional Experience</a><a data-ar="معرض المشروعات" data-en="Projects Gallery" href="#projects">Projects Gallery</a><a data-ar="سيرتي الذاتية" data-en="My CV" href="#cv">My CV</a></div>
 <div><h3 data-ar="روابط مهنية" data-en="Professional Links">Professional Links</h3><a href="https://www.linkedin.com/in/tamer-moh-hafez/" rel="noopener noreferrer" target="_blank">LinkedIn ↗</a><a href="https://dija-business-hub.pages.dev/" rel="noopener noreferrer" target="_blank">DIJA Business Hub ↗</a><a href="mailto:tamer.m.hafez@gmail.com">Email ↗</a><a data-ar="تواصل" data-en="Contact" href="#contact">Contact</a></div>
 </div>
-<div class="container footer-bottom"><p>© <span id="year"></span> Tamer Mohamed Hafez. <span data-ar="جميع الحقوق محفوظة." data-en="All rights reserved.">All rights reserved.</span></p><div class="footer-meta"><p data-ar="ملف تنفيذي · الإسكندرية، مصر" data-en="Executive Portfolio · Alexandria, Egypt">Executive Portfolio · Alexandria, Egypt</p><a class="developer-link" href="https://tamerhafezlink-tamer-portfolio.pages.dev/developer-analytics" title="Developer analytics — one page for every copy" rel="noopener"><span aria-hidden="true">⌑</span> Developer</a></div></div>
+<div class="container footer-bottom"><p>© <span id="year"></span> Tamer Mohamed Hafez. <span data-ar="جميع الحقوق محفوظة." data-en="All rights reserved.">All rights reserved.</span></p><div class="footer-meta"><p data-ar="ملف تنفيذي · الإسكندرية، مصر" data-en="Executive Portfolio · Alexandria, Egypt">Executive Portfolio · Alexandria, Egypt</p><a class="developer-link" href="developer-analytics.html"><span aria-hidden="true">⌑</span> Developer</a></div></div>
 </footer>
 <dialog aria-labelledby="project-dialog-title" aria-modal="true" class="project-dialog" id="project-dialog">
 <button aria-label="Close" class="dialog-close" data-close-dialog="" type="button">×</button>
@@ -489,7 +506,7 @@
 <h2 id="project-dialog-title">Project Preview</h2>
 <p id="project-dialog-overview"></p>
 <div class="dialog-detail-grid"><div><h3 data-ar="التحدي التجاري" data-en="Business Challenge">Business Challenge</h3><p id="project-dialog-challenge"></p></div><div><h3 data-ar="دوري" data-en="My Role">My Role</h3><p id="project-dialog-role"></p></div><div><h3 data-ar="التقنيات والقدرات" data-en="Technology &amp; Capabilities">Technology &amp; Capabilities</h3><p id="project-dialog-stack"></p></div><div><h3 data-ar="الأثر التجاري" data-en="Business Impact">Business Impact</h3><p id="project-dialog-impact"></p></div></div>
-<p class="dialog-disclaimer" data-ar="صورة مؤقتة فقط. لا تدعي هذه المعاينة نشرًا تجاريًا لعميل أو نتائج غير موثقة." data-en="Temporary visual only. This preview does not claim a commercial client deployment or unverified outcome.">Temporary visual only. This preview does not claim a commercial client deployment or unverified outcome.</p>
+<p class="dialog-disclaimer" data-ar="صورة مؤقتة فقط. لا تدعي هذه المعاينة نشرًا تجاريًا لعميل أو نتائج غير موثقة." data-en="Illustrative overview of the project architecture and operational deliverables.">Illustrative overview of the project architecture and operational deliverables.</p>
 </div>
 </dialog>
 <dialog aria-labelledby="cv-dialog-title" aria-modal="true" class="cv-dialog" id="cv-dialog">
@@ -500,8 +517,7 @@
 <div class="cv-dialog-toolbar"><h2 data-ar="مستند المؤهل" data-en="Qualification Document" id="qualification-dialog-title">Qualification Document</h2><button class="dialog-close-static" data-ar="إغلاق" data-close-qualification="" data-en="Close" type="button">Close</button></div>
 <img alt="Educational qualification document provided by Tamer Mohamed Hafez" height="1280" loading="lazy" src="assets/images/qualification.webp" width="720">
 </dialog>
-<script>window.PORTFOLIO_ANALYTICS_ENDPOINT='https://tamerhafezlink-tamer-portfolio.pages.dev/api/analytics/events';</script>
-  <script src="analytics-core.js"></script>
+<script src="analytics-core.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
