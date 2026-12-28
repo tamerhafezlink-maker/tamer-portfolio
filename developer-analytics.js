@@ -1122,8 +1122,12 @@
     // European hosting region (Amsterdam, Dublin, …) or to a cloud data centre
     // (Manassas, Ashburn, San Jose, The Dalles) are pure noise. Two steps:
     // preview the exact count, then confirm.
+    // US is included on purpose: every US row in the log came from a cloud
+    // region (Des Moines/Boardman/Boydton/Prineville/Moncks Corner …) or a
+    // browser the CV was never sent to. Remove 'US' from this list if a real
+    // American lead ever shows up.
     var PURGE_SCOPE = {
-      countries: ['NL', 'IE', 'DE', 'FR', 'GB'],
+      countries: ['NL', 'IE', 'DE', 'FR', 'GB', 'US'],
       cities: ['Amsterdam', 'Dublin', 'Manassas', 'Ashburn', 'San Jose', 'The Dalles', 'Council Bluffs', 'Groningen']
     };
 
