@@ -906,9 +906,9 @@
   function exportCSV() {
     const events = eventsInRange(state.from, state.to);
     const rows = filteredLog(events);
-    const headers = ['Date & Time', 'Event', 'Source', 'Country', 'City', 'Device', 'Browser', 'OS', 'Section', 'Data Type'];
+    const headers = ['Date & Time', 'Event', 'Source', 'UTM Source', 'UTM Region', 'Country', 'City', 'Device', 'Browser', 'OS', 'Section', 'Data Type'];
     const lines = [headers.join(',')].concat(rows.map(function (event) {
-      return [event.timestamp, event.type, event.source, countryName(event.country), event.city, event.device, event.browser, event.os, event.section || '', eventDataType(event)].map(function (value) {
+      return [event.timestamp, event.type, event.source, event.utmSource || event.utm_source || '', event.utmRegion || event.utm_region || '', countryName(event.country), event.city, event.device, event.browser, event.os, event.section || '', eventDataType(event)].map(function (value) {
         return '"' + String(value == null ? '' : value).replace(/"/g, '""') + '"';
       }).join(',');
     }));
@@ -1116,6 +1116,79 @@
     window.alert(done.join('\n'));
   }
 
+    // ── Purge EU / datacenters ─────────────────────────────────────────────
+    // The profile targets Egypt and the Gulf, so visits that geolocate to a
+    // European hosting region (Amsterdam, Dublin, …) or to a cloud data centre
+    // (Manassas, Ashburn, San Jose, The Dalles) are pure noise. Two steps:
+    // preview the exact count, then confirm.
+    var PURGE_SCOPE = {
+      countries: ['NL', 'IE', 'DE', 'FR', 'GB'],
+      cities: ['Amsterdam', 'Dublin', 'Manassas', 'Ashburn', 'San Jose', 'The Dalles', 'Council Bluffs', 'Groningen']
+    };
+
+    function purgeScopeCloud(token, dryRun) {
+      return fetch(API_ORIGIN + '/api/analytics/purge-scope', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ countries: PURGE_SCOPE.countries, cities: PURGE_SCOPE.cities, dry_run: dryRun })
+      }).then(function (response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+      });
+    }
+
+    function inPurgeScope(event) {
+      var code = String(event.country || '').toUpperCase();
+      var city = String(event.city || '').toLowerCase();
+      return PURGE_SCOPE.countries.indexOf(code) !== -1 ||
+        PURGE_SCOPE.cities.some(function (name) { return name.toLowerCase() === city; });
+    }
+
+    function purgeScopeLocal() {
+      if (!window.PortfolioAnalytics) return 0;
+      var events = window.PortfolioAnalytics.getEvents();
+      var keep = events.filter(function (event) { return !inPurgeScope(event); });
+      var cleared = events.length - keep.length;
+      window.PortfolioAnalytics.replaceEvents(keep);
+      return cleared;
+    }
+
+    async function runPurgeScope() {
+      var isAr = language === 'ar';
+      var token = sGet(sessionStorage, TOKEN_KEY);
+      if (!token) {
+        window.alert(isAr ? 'اكتب توكن Cloudflare الإداري الأول.' : 'Enter the Cloudflare admin token first.');
+        return;
+      }
+      var localCount = (window.PortfolioAnalytics ? window.PortfolioAnalytics.getEvents() : []).filter(inPurgeScope).length;
+
+      var preview;
+      try { preview = await purgeScopeCloud(token, true); }
+      catch (error) { window.alert((isAr ? 'فشلت المعاينة: ' : 'Preview failed: ') + error.message); return; }
+
+      var text = (isAr ? 'حذف زيارات أوروبا والداتا سنتر\n\n' : 'Purge EU / datacenter visits\n\n') +
+        (isAr ? 'الدول: ' : 'Countries: ') + PURGE_SCOPE.countries.join(', ') + '\n' +
+        (isAr ? 'المدن: ' : 'Cities: ') + PURGE_SCOPE.cities.join(', ') + '\n\n' +
+        (isAr ? 'في هذا المتصفح: ' : 'In this browser: ') + localCount + '\n' +
+        (isAr ? 'في السحابة: ' : 'In the cloud: ') + (preview.matched || 0) +
+        ' (D1 ' + ((preview.d1 && preview.d1.matched) || 0) + ' · KV ' + ((preview.kv && preview.kv.matched) || 0) + ')\n\n' +
+        (isAr ? 'الحذف نهائي — هل تريد المتابعة؟' : 'Deletion is permanent — continue?');
+      if (!window.confirm(text)) return;
+
+      var localRemoved = purgeScopeLocal();
+      var result;
+      try { result = await purgeScopeCloud(token, false); }
+      catch (error) { window.alert((isAr ? 'فشل الحذف من السحابة: ' : 'Cloud delete failed: ') + error.message); return; }
+
+      window.alert(
+        (isAr ? 'حُذف من هذا المتصفح: ' : 'Removed from this browser: ') + localRemoved + '\n' +
+        (isAr ? 'حُذف من السحابة: ' : 'Removed from the cloud: ') + (result.removed || 0) +
+        ' (D1 ' + ((result.d1 && result.d1.removed) || 0) + ' · KV ' + ((result.kv && result.kv.removed) || 0) + ')'
+      );
+      refreshCloud();
+    }
+
     // ── Purge Alexandria ───────────────────────────────────────────────────
     // Removes the owner's own visits (city = PURGE_CITY) from this browser AND
     // from the cloud, in two steps: preview the count, then confirm. Every
@@ -1188,6 +1261,10 @@
     var purgeCityBtn = document.getElementById('purge-city');
     if (purgeCityBtn) {
       purgeCityBtn.addEventListener('click', function () { runPurgeCity(); });
+    }
+    var purgeScopeBtn = document.getElementById('purge-scope');
+    if (purgeScopeBtn) {
+      purgeScopeBtn.addEventListener('click', function () { runPurgeScope(); });
     }
     var regionInput = document.getElementById('log-region-only');
     if (regionInput) {
