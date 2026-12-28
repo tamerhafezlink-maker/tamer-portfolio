@@ -757,12 +757,13 @@
 
   // Makes it obvious that every copy of this dashboard (Cloudflare + GitHub)
   // reads one shared store, so the numbers can never disagree.
-  // Gulf breakdown: the six GCC markets are the ones that matter for the
-  // CV, so each one gets its own number instead of hiding inside "top countries".
+  // Gulf breakdown: only the markets the CV is actually sent to get their own
+  // number. Kuwait is deliberately NOT here — no outreach goes there, so a
+  // permanent 0 in the row was just noise. Add { code: 'KW', … } back if that
+  // ever changes.
   var GULF_COUNTRIES = [
     { code: 'SA', ar: 'السعودية', en: 'Saudi Arabia' },
     { code: 'AE', ar: 'الإمارات', en: 'UAE' },
-    { code: 'KW', ar: 'الكويت', en: 'Kuwait' },
     { code: 'QA', ar: 'قطر', en: 'Qatar' },
     { code: 'BH', ar: 'البحرين', en: 'Bahrain' },
     { code: 'OM', ar: 'عمان', en: 'Oman' }
