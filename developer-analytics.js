@@ -683,7 +683,7 @@
       if (state.filters.event && event.type !== state.filters.event) return false;
       if (state.filters.source && event.source !== state.filters.source) return false;
       if (search) {
-        const haystack = [event.country, event.city, event.device, event.browser, event.os, event.section, event.source, event.site, event.type].join(' ').toLowerCase();
+        const haystack = [event.country, event.city, event.device, event.browser, event.os, event.section, event.source, event.site, event.type, event.utmSource, event.utmRegion].join(' ').toLowerCase();
         if (haystack.indexOf(search) === -1) return false;
       }
       return true;
@@ -726,10 +726,24 @@
   }
 
   // Empty city = the free plan did not resolve it. Show a dash, never filler text.
+  // The city cell also carries the campaign that produced the visit, so a row
+  // reads "Riyadh · linkedin/KSA" and a UTM region can be tied to a city
+  // without opening the CSV.
+  function utmLabel(event) {
+    if (!event) return '';
+    const source = String(event.utmSource || event.utm_source || '').trim();
+    const region = String(event.utmRegion || event.utm_region || '').trim();
+    if (!source && !region) return '';
+    return source && region ? source + '/' + region : (source || region);
+  }
+
   function cityCell(event) {
     const city = event && event.city ? String(event.city).trim() : '';
-    if (!city || city === 'Not collected') return '—';
-    return city;
+    const utm = utmLabel(event);
+    const base = (!city || city === 'Not collected') ? '' : city;
+    if (!base && !utm) return '—';
+    if (!utm) return base;
+    return base ? base + ' · ' + utm : utm;
   }
 
   function geoLabel(value, kind) {
